@@ -17,6 +17,8 @@
   --ink:#2b1b14;        /* 珈琲色 */
   --ink-2:#5a463b;
   --line:#dccbb3;
+  --night:#1c120d;      /* 夜空(珈琲色) */
+  --gold:#e8c372;       /* 花火の金 */
   --col:680px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,65 +48,80 @@ a{color:inherit;text-decoration:none}
 .hd img{height:26px;width:auto}
 .hd p{font-size:14px;font-weight:500;color:var(--red);letter-spacing:.04em;white-space:nowrap}
 
-/* ---------- FV ---------- */
-.fv{padding:36px 20px 52px;text-align:center;position:relative;overflow:hidden}
-.fv::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--paper) 24px 48px)}
-.fv__kicker{display:inline-block;font-size:16px;font-weight:500;letter-spacing:.06em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 14px;margin-top:8px}
-.fv__kicker .num{font-size:19px;font-weight:500}
+/* ---------- FV（夜空＋花火） ---------- */
+.fv{background:var(--night);color:var(--cream);padding:40px 20px 52px;text-align:center;position:relative;overflow:hidden}
+.fv::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--gold) 24px 48px)}
+.fv canvas.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fv>*:not(canvas){position:relative;z-index:1}
+.fv__kicker{display:inline-block;font-size:16px;font-weight:500;letter-spacing:.06em;color:var(--gold);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:4px 14px}
+.fv__kicker .num{font-size:19px}
 .fv h1{margin-top:18px;font-weight:700;line-height:1.2;letter-spacing:.02em}
 .fv h1 .a{display:block;font-size:clamp(32px,9.4vw,64px);white-space:nowrap}
-.fv h1 .b{display:block;font-size:clamp(28px,8.2vw,48px);white-space:nowrap;color:var(--red);margin-top:6px}
-.fv__lead{margin-top:16px;font-size:17px;font-weight:500}
+.fv h1 .b{display:block;font-size:clamp(28px,8.2vw,48px);color:var(--gold);margin-top:6px;white-space:nowrap}
+.fv__lead{margin-top:14px;font-size:17px;font-weight:500}
 
-/* 日めくり */
-.cal{position:relative;width:min(300px,78vw);margin:30px auto 0;aspect-ratio:3/3.55;perspective:1200px}
-.cal__sheet{position:absolute;inset:0;background:var(--paper);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.cal__sheet.back2{transform:translate(12px,12px)}
-.cal__sheet.back1{transform:translate(6px,6px)}
-.cal__top{width:100%;background:var(--red);color:#fff;padding:16px 0 8px;font-size:15px;font-weight:500;letter-spacing:.12em;position:relative}
-.cal__top::before,.cal__top::after{content:"";position:absolute;top:-6px;width:12px;height:20px;border-radius:6px;background:var(--ink)}
-.cal__top::before{left:30%}.cal__top::after{right:30%}
-.cal__month{margin-top:12px;font-size:17px;font-weight:500;color:var(--ink-2)}
-.cal__month .num{font-size:22px}
-.cal__day{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(108px,30vw,148px);line-height:.95;color:var(--ink)}
-.cal__sheet.is-holiday .cal__day{color:var(--red)}
-.cal__dow{font-size:17px;font-weight:500;margin-top:2px}
-.cal__what{margin-top:auto;width:100%;border-top:1px dashed var(--line);padding:10px 8px 14px;font-size:16px;font-weight:700;color:var(--red)}
-.cal__peel{z-index:3;transform-origin:50% 0;animation:peel 1.3s cubic-bezier(.5,0,.6,1) .7s forwards}
-@keyframes peel{
-  0%{transform:rotateX(0)}
-  55%{transform:rotateX(-70deg) translateY(-6px);opacity:1}
-  100%{transform:rotateX(-110deg) translateY(-60px);opacity:0}
-}
-@media (prefers-reduced-motion:reduce){.cal__peel{display:none}}
+/* パタパタ時計 */
+.clock{margin-top:28px}
+.clock__lb{font-size:16px;font-weight:500;letter-spacing:.1em}
+.clock__lb .num{font-size:22px;color:var(--gold)}
+.clock__row{margin-top:10px;display:flex;justify-content:center;gap:8px}
+.clock__u{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.flip{position:relative;width:clamp(68px,19vw,104px);height:clamp(76px,21vw,112px);background:#2e1f17;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(46px,13vw,72px);line-height:1;color:var(--gold);overflow:hidden}
+.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--night)}
+.flip.tick span{animation:flip .45s cubic-bezier(.3,.7,.4,1)}
+@keyframes flip{0%{transform:translateY(-55%) scaleY(.4);opacity:0}100%{transform:none;opacity:1}}
+.clock.is-ny .clock__row,.clock.is-ny .clock__lb{display:none}
+.hny-msg{display:none}
+.clock.is-ny .hny-msg{display:block}
+.hny-msg .en{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(96px,30vw,150px);color:#fff;line-height:1}
+.hny-msg .ja{margin-top:8px;font-size:20px;font-weight:700}
 
-/* 3日間のならび */
-.line3{margin-top:40px;border-top:1px solid var(--ink)}
-.line3 a{display:grid;grid-template-columns:76px 1fr 22px;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left}
-.line3 .d{font-family:"Jost",sans-serif;font-weight:500;font-size:30px;line-height:1;text-align:center}
-.line3 .d small{display:block;font-family:"Noto Sans JP";font-size:14px;font-weight:500;margin-top:4px}
-.line3 .t{font-size:17px;font-weight:700;line-height:1.45}
-.line3 .t span{display:block;font-size:15px;font-weight:400;color:var(--ink-2)}
-.line3 .arr{width:10px;height:10px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg)}
-.line3 a.is-now{background:var(--paper)}
-.line3 a.is-now .d{color:var(--red)}
-.line3 a.is-done{opacity:.45}
-.line3 .tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--red);padding:0 8px;border-radius:2px;margin-left:6px;vertical-align:2px}
-.line3 a.osechi-row .d{font-size:16px;line-height:1.3}
+/* 3・2・1 */
+.c321{margin-top:34px}
+.c321__head{font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--gold)}
+.c321__row{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c321__row a{display:flex;flex-direction:column;align-items:center;padding:12px 4px 14px;border:1px solid rgba(232,195,114,.6);border-radius:6px;transition:background .2s}
+.c321__row a:hover{background:rgba(255,255,255,.06)}
+.c321 .n{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(64px,19vw,96px);line-height:.95;color:var(--gold)}
+.c321 .d{margin-top:4px;font-size:15px;font-weight:700}
+.c321 .d .num{font-size:19px}
+.c321 .t{margin-top:4px;font-size:14px;font-weight:500;line-height:1.45;color:#e9dccb}
+.c321 .st{margin-top:8px;font-size:14px;font-weight:700;min-height:1.5em}
+.c321__row a.is-now{background:var(--red);border-color:var(--red)}
+.c321__row a.is-now .n{color:#fff;animation:beat 1.2s ease-in-out infinite}
+.c321__row a.is-now .t{color:#fff}
+.c321__row a.is-done{opacity:.4}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.c321__goal{display:block;margin-top:8px;padding:14px 10px;border-radius:6px;background:linear-gradient(90deg,#b8862e,var(--gold),#b8862e);color:var(--night)}
+.c321__goal .en{display:block;font-family:"Jost",sans-serif;font-weight:600;font-size:clamp(26px,8vw,40px);letter-spacing:.08em;line-height:1.1}
+.c321__goal .ja{display:block;font-size:15px;font-weight:700;margin-top:2px}
+.replay{margin-top:18px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);font:500 15px "Noto Sans JP",sans-serif;padding:2px 0;cursor:pointer}
 
-/* 2027までのカウントダウン */
-.to2027{margin-top:32px;background:var(--ink);color:var(--cream);padding:18px 16px;border-radius:4px}
-.to2027 p{font-size:15px;font-weight:500;letter-spacing:.08em}
-.to2027 .cd{margin-top:2px;font-size:18px;font-weight:500}
-.to2027 .cd{white-space:nowrap}
-.to2027 .cd b{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1.1;margin:0 2px 0 5px}
+/* オープニング（3→2→1→HAPPY NEW YEAR） */
+.intro{position:fixed;inset:0;z-index:100;background:var(--night);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--cream);text-align:center;transition:opacity .6s}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro.is-out{opacity:0;pointer-events:none}
+.intro__n{position:relative;font-family:"Jost",sans-serif;font-weight:500;font-size:min(56vw,320px);line-height:1;color:var(--gold)}
+.intro__n.pop{animation:ipop .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes ipop{0%{transform:scale(2.2);opacity:0}35%{opacity:1}100%{transform:scale(1);opacity:1}}
+.intro__d{position:relative;margin-top:6px;font-size:18px;font-weight:700;min-height:1.6em}
+.intro__ny{position:relative;display:none}
+.intro.is-ny .intro__n,.intro.is-ny .intro__d{display:none}
+.intro.is-ny .intro__ny{display:block;animation:ipop .9s cubic-bezier(.2,.8,.3,1)}
+.intro__ny .en{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:500;font-size:min(9.6vw,96px);letter-spacing:.06em;color:var(--gold);line-height:1.05}
+.intro__ny .y{font-family:"Jost",sans-serif;font-weight:500;font-size:min(26vw,220px);line-height:1;color:#fff}
+.intro__ny .ja{margin-top:10px;font-size:20px;font-weight:700}
+.intro__skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(247,238,223,.5);color:var(--cream);font:500 14px "Noto Sans JP",sans-serif;padding:6px 18px;border-radius:20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
 
 /* ---------- 日替わりブロック ---------- */
 .day{padding:56px 20px 60px;text-align:center;border-top:1px solid var(--line);position:relative}
 .day:nth-of-type(even){background:var(--paper)}
 .day__date{display:inline-flex;align-items:stretch;border:1px solid var(--ink);background:var(--paper)}
-.day__date .m{background:var(--red);color:#fff;font-size:15px;font-weight:500;writing-mode:vertical-rl;padding:8px 6px;letter-spacing:.1em}
-.day__date .dd{font-family:"Jost",sans-serif;font-weight:500;font-size:64px;line-height:1;padding:6px 14px 2px}
+.day__date .cnt{background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 14px;line-height:1}
+.day__date .cnt small{font-size:14px;font-weight:500}
+.day__date .cnt b{font-family:"Jost",sans-serif;font-weight:500;font-size:52px;line-height:1}
+.day__date .dd{font-family:"Jost",sans-serif;font-weight:500;font-size:46px;line-height:1;padding:10px 12px 6px;align-self:center}
 .day__date .w{display:flex;flex-direction:column;justify-content:center;padding-right:14px;font-size:16px;font-weight:700;text-align:left;line-height:1.4}
 .day__date .w span{font-size:14px;font-weight:500;color:var(--ink-2)}
 .state{margin-top:16px;font-size:16px;font-weight:700;min-height:1.6em}
@@ -173,13 +190,18 @@ a{color:inherit;text-decoration:none}
 .stars{color:var(--red);letter-spacing:2px;font-size:18px}
 
 /* ---------- 珈琲のおせち ---------- */
-.osechi{padding:60px 20px 64px;text-align:center;background:var(--ink);color:var(--cream);position:relative}
-.osechi::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--cream) 24px 48px)}
+.osechi{padding:60px 20px 64px;text-align:center;background:var(--night);overflow:hidden;color:var(--cream);position:relative}
+.osechi::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--gold) 24px 48px)}
+.osechi canvas.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.osechi>*:not(canvas){position:relative;z-index:1}
+.hny-band{margin-bottom:26px;line-height:1}
+.hny-band .en{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(30px,9vw,48px);letter-spacing:.08em;color:var(--gold)}
+.hny-band .y{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(84px,26vw,150px);color:#fff;margin-top:4px}
 .osechi .term{display:inline-block;border:1px solid var(--cream);padding:6px 16px;font-size:16px;font-weight:500}
 .osechi .term .num{font-size:22px}
 .osechi .pre{margin-top:22px;font-size:17px;font-weight:500;letter-spacing:.1em}
 .osechi h2{margin-top:6px;font-size:clamp(30px,8vw,42px);font-weight:700;line-height:1.35}
-.osechi h2 em{font-style:normal;color:#f0b9a6}
+.osechi h2 em{font-style:normal;color:var(--gold)}
 .osechi .sub{margin-top:10px;font-size:17px}
 .osechi .photo{margin:26px auto 0;max-width:460px}
 .osechi .photo img{border-radius:4px}
@@ -194,7 +216,7 @@ a{color:inherit;text-decoration:none}
 .jubako__box img{width:100%;height:auto}
 .jubako__cap{color:#fff;font-size:15px;font-weight:500;padding-top:8px}
 .rank{margin-top:22px;font-size:16px;font-weight:500}
-.rank b{color:#f0b9a6;font-weight:700}
+.rank b{color:var(--gold);font-weight:700}
 .osechi .perk{border-color:var(--cream)}
 .osechi .perk>div+div{border-color:rgba(247,238,223,.3)}
 .osechi .perk .big,.osechi .perk .plus .num,.osechi .price .now b{color:#fff}
@@ -281,45 +303,40 @@ a{color:inherit;text-decoration:none}
 
   <!-- ================= FV ================= -->
   <section class="fv">
+    <canvas class="fw" data-fw="fv" aria-hidden="true"></canvas>
     <p class="fv__kicker">サワイの日 <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
     <h1><span class="a">年末カウントダウン</span><span class="b">日替わりスペシャル</span></h1>
-    <p class="fv__lead">12月28日・29日・30日の3日間<br>毎日ちがう一杯が主役になります</p>
+    <p class="fv__lead" data-lead>3・2・1で、2027年へ。<br>毎日ちがう一杯が主役になります</p>
 
-    <div class="cal" aria-hidden="true">
-      <div class="cal__sheet back2"></div>
-      <div class="cal__sheet back1"></div>
-      <div class="cal__sheet" data-cal="main">
-        <div class="cal__top">年末カウントダウン</div>
-        <p class="cal__month"><span class="num">2026</span>年 <span class="num">12</span>月</p>
-        <p class="cal__day" data-cal-day>28</p>
-        <p class="cal__dow" data-cal-dow>月曜日</p>
-        <p class="cal__what" data-cal-what>やくもブレンド 26杯増量</p>
+    <div class="clock" data-clock>
+      <p class="clock__lb"><span class="num">2027</span>年まで あと</p>
+      <div class="clock__row">
+        <div class="clock__u"><div class="flip" data-flip="d"><span>00</span></div>日</div>
+        <div class="clock__u"><div class="flip" data-flip="h"><span>00</span></div>時間</div>
+        <div class="clock__u"><div class="flip" data-flip="m"><span>00</span></div>分</div>
+        <div class="clock__u"><div class="flip" data-flip="s"><span>00</span></div>秒</div>
       </div>
-      <div class="cal__sheet cal__peel" data-cal="peel">
-        <div class="cal__top">年末カウントダウン</div>
-        <p class="cal__month"><span class="num">2026</span>年 <span class="num">12</span>月</p>
-        <p class="cal__day is-holiday" data-peel-day>27</p>
-        <p class="cal__dow" data-peel-dow>日曜日</p>
-        <p class="cal__what" data-peel-what>サワイの日 はじまり</p>
+      <div class="hny-msg">
+        <p class="en">2027</p>
+        <p class="ja">あけましておめでとうございます</p>
       </div>
     </div>
 
-    <nav class="line3" aria-label="3日間の主役">
-      <a href="#d28" data-nav="d28"><span class="d">28<small>月曜日</small></span><span class="t">やくもブレンド 26杯増量<span>ありがとう2026年</span></span><i class="arr"></i></a>
-      <a href="#d29" data-nav="d29"><span class="d">29<small>火曜日</small></span><span class="t">特別な一杯 2,026円OFF<span>2026年の締めくくりに</span></span><i class="arr"></i></a>
-      <a href="#d30" data-nav="d30"><span class="d">30<small>水曜日</small></span><span class="t">2027年福袋 ポイント15倍<span>2027年も、サワイで行こう</span></span><i class="arr"></i></a>
-      <a href="#osechi" data-nav="osechi" class="osechi-row"><span class="d">1/2<br>まで</span><span class="t">珈琲のおせち 30種<span>年末年始ずっと</span></span><i class="arr"></i></a>
+    <nav class="c321" aria-label="日替わりスペシャル">
+      <p class="c321__head">カウントダウン 日替わりスペシャル</p>
+      <div class="c321__row">
+        <a href="#d28" data-nav="d28"><span class="n">3</span><span class="d"><span class="num">12/28</span>(月)</span><span class="t">やくも<br>26杯増量</span><span class="st" data-st="d28"></span></a>
+        <a href="#d29" data-nav="d29"><span class="n">2</span><span class="d"><span class="num">12/29</span>(火)</span><span class="t">特別な一杯<br>2,026円OFF</span><span class="st" data-st="d29"></span></a>
+        <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">2027年福袋<br>ポイント15倍</span><span class="st" data-st="d30"></span></a>
+      </div>
+      <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">HAPPY NEW YEAR 2027</span><span class="ja">新年の朝は 珈琲のおせちで（1/2まで）</span></a>
     </nav>
-
-    <div class="to2027">
-      <p>2027年まで あと</p>
-      <p class="cd" data-cd2027></p>
-    </div>
+    <button type="button" class="replay" data-replay>年明けの瞬間をもう一度見る</button>
   </section>
 
   <!-- ================= 12/28 ================= -->
   <section class="day" id="d28" data-day="d28">
-    <div class="day__date"><span class="m">12月</span><span class="dd">28</span><span class="w">月曜日<span>1日かぎり</span></span></div>
+    <div class="day__date"><span class="cnt"><small>カウント</small><b>3</b></span><span class="dd">12/28</span><span class="w">月曜日<span>1日かぎり</span></span></div>
     <p class="state" data-state></p>
     <p class="day__pre">一年間のご愛顧に感謝を込めて</p>
     <h2>ありがとう2026年</h2>
@@ -359,7 +376,7 @@ a{color:inherit;text-decoration:none}
 
   <!-- ================= 12/29 ================= -->
   <section class="day" id="d29" data-day="d29">
-    <div class="day__date"><span class="m">12月</span><span class="dd">29</span><span class="w">火曜日<span>1日かぎり</span></span></div>
+    <div class="day__date"><span class="cnt"><small>カウント</small><b>2</b></span><span class="dd">12/29</span><span class="w">火曜日<span>1日かぎり</span></span></div>
     <p class="state" data-state></p>
     <p class="day__pre">一年頑張った自分へのご褒美に</p>
     <h2>2026年の締めくくりを<br>特別な一杯で</h2>
@@ -395,7 +412,7 @@ a{color:inherit;text-decoration:none}
 
   <!-- ================= 12/30 ================= -->
   <section class="day" id="d30" data-day="d30">
-    <div class="day__date"><span class="m">12月</span><span class="dd">30</span><span class="w">水曜日<span>1日かぎり</span></span></div>
+    <div class="day__date"><span class="cnt"><small>カウント</small><b>1</b></span><span class="dd">12/30</span><span class="w">水曜日<span>1日かぎり</span></span></div>
     <p class="state" data-state></p>
     <p class="day__pre">2026年、最後の一杯。<br>2027年、最初の一杯。</p>
     <h2>2027年も<br>サワイで行こう</h2>
@@ -435,6 +452,8 @@ a{color:inherit;text-decoration:none}
 
   <!-- ================= 珈琲のおせち ================= -->
   <section class="osechi" id="osechi" data-day="osechi">
+    <canvas class="fw" data-fw="osechi" aria-hidden="true"></canvas>
+    <p class="hny-band"><span class="en">HAPPY NEW YEAR</span><span class="y">2027</span></p>
     <p class="term">年末年始ずっと <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
     <p class="pre">さよなら2026年</p>
     <h2>新年の朝は<br><em>珈琲のおせち</em>で</h2>
@@ -543,23 +562,110 @@ function currentPick(n) {
   return { item: OSECHI, mode: stateOf(OSECHI, n) };
 }
 
-/* ===== 日めくり ===== */
-function setupCalendar() {
-  const n = now();
-  const pick = currentPick(n);
-  const main = pick.item.day ? pick.item : SPECIALS[2];
-  const idx = SPECIALS.indexOf(main);
-  document.querySelector("[data-cal-day]").textContent = main.day;
-  document.querySelector("[data-cal-dow]").textContent = main.dow;
-  document.querySelector("[data-cal-what]").textContent = pick.item.day ? main.name : "珈琲のおせちは1/2まで";
-  if (idx > 0) {
-    const prev = SPECIALS[idx - 1];
-    const peelDay = document.querySelector("[data-peel-day]");
-    peelDay.textContent = prev.day;
-    peelDay.classList.remove("is-holiday");
-    document.querySelector("[data-peel-dow]").textContent = prev.dow;
-    document.querySelector("[data-peel-what]").textContent = prev.name;
+/* ===== 花火 ===== */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FW_COLORS = ["#e8c372", "#fff3d6", "#e0393e", "#f6b2a6", "#ffd98a"];
+function createFireworks(canvas, opt) {
+  const ctx = canvas.getContext("2d");
+  const parts = [];
+  let w = 0, h = 0, raf = 0, running = false, last = 0, timer = 0;
+  const rate = opt.rate || 900; // 何msごとに1発
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  function burst(x, y, big) {
+    const n = big ? 140 : 70;
+    const color = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+    const speed = (big ? 6.5 : 4.2) * Math.min(1.4, Math.max(.7, w / 420));
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + Math.random() * .1;
+      const v = speed * Math.sqrt(Math.random());
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: .010 + Math.random() * .012, color: Math.random() < .2 ? "#fff" : color, r: big ? 2.4 : 1.8 });
+    }
+  }
+  function randomBurst(big) {
+    burst(w * (.12 + Math.random() * .76), h * (.08 + Math.random() * (opt.band || .45)), big);
+  }
+  function frame(ts) {
+    if (!running) return;
+    const dt = Math.min(50, ts - (last || ts)); last = ts;
+    timer += dt;
+    if (timer > rate) { timer = 0; randomBurst(false); }
+    ctx.clearRect(0, 0, w, h);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vx *= .985; p.vy = p.vy * .985 + .06;
+      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  return {
+    start() { if (running || REDUCED) return; size(); running = true; last = 0; raf = requestAnimationFrame(frame); },
+    stop() { running = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, w, h); parts.length = 0; },
+    finale(count) { size(); for (let i = 0; i < count; i++) setTimeout(() => randomBurst(true), i * 160); },
+    resize: size
+  };
+}
+/* 画面に見えている間だけ動かす */
+function watchFireworks(canvas, opt) {
+  const fw = createFireworks(canvas, opt);
+  new IntersectionObserver(([e]) => (e.isIntersecting ? fw.start() : fw.stop())).observe(canvas.parentElement);
+  addEventListener("resize", () => fw.resize());
+  return fw;
+}
+
+/* ===== パタパタ時計 ===== */
+const flipEls = {};
+document.querySelectorAll("[data-flip]").forEach((el) => flipEls[el.dataset.flip] = el);
+function setFlip(key, val) {
+  const el = flipEls[key];
+  if (!el) return;
+  const txt = pad(val);
+  const span = el.querySelector("span");
+  if (span.textContent === txt) return;
+  span.textContent = txt;
+  el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+}
+
+/* ===== オープニング 3→2→1→HAPPY NEW YEAR ===== */
+let introBusy = false;
+function playIntro(onlyNewYear) {
+  if (REDUCED || introBusy) return;
+  introBusy = true;
+  const box = document.createElement("div");
+  box.className = "intro";
+  box.innerHTML = '<canvas></canvas><p class="intro__n"></p><p class="intro__d"></p>' +
+    '<div class="intro__ny"><p class="en">HAPPY NEW YEAR</p><p class="y">2027</p><p class="ja">今年もサワイで行こう</p></div>' +
+    '<button type="button" class="intro__skip">とばす</button>';
+  document.body.appendChild(box);
+  const fw = createFireworks(box.querySelector("canvas"), { rate: 260, band: .5 });
+  const num = box.querySelector(".intro__n");
+  const day = box.querySelector(".intro__d");
+  const timers = [];
+  const close = () => {
+    timers.forEach(clearTimeout);
+    box.classList.add("is-out");
+    setTimeout(() => { fw.stop(); box.remove(); introBusy = false; }, 650);
+  };
+  box.querySelector(".intro__skip").addEventListener("click", close);
+  const steps = onlyNewYear ? [] : [["3", "12/28 やくもブレンド 26杯増量"], ["2", "12/29 特別な一杯 2,026円OFF"], ["1", "12/30 2027年福袋 ポイント15倍"]];
+  steps.forEach(([n, d], i) => timers.push(setTimeout(() => {
+    num.textContent = n; day.textContent = d;
+    num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
+  }, i * 850)));
+  timers.push(setTimeout(() => {
+    box.classList.add("is-ny");
+    fw.start(); fw.finale(10);
+  }, steps.length * 850));
+  timers.push(setTimeout(close, steps.length * 850 + 3400));
 }
 
 /* ===== 3状態の表示 ===== */
@@ -571,7 +677,7 @@ function renderStates() {
     if (st === "before") {
       const r = hms(t(s.start) - n);
       el.className = "state";
-      el.innerHTML = `${s.short} 0:00スタート<br>あと<span class="num">${r.d}</span>日<span class="num">${r.h}</span>時間<span class="num">${pad(r.m)}</span>分`;
+      el.innerHTML = `${s.short} 0:00スタート<br>あと${r.d ? `<span class="num">${r.d}</span>日` : ""}<span class="num">${r.h}</span>時間<span class="num">${pad(r.m)}</span>分`;
     } else if (st === "now") {
       const r = hms(t(s.end) - n);
       el.className = "state is-now";
@@ -584,6 +690,10 @@ function renderStates() {
       a.classList.toggle("is-now", st === "now");
       a.classList.toggle("is-done", st === "after");
     });
+    const stEl = document.querySelector(`[data-st="${s.id}"]`);
+    if (stEl) {
+      stEl.textContent = st === "now" ? "本日開催中" : st === "after" ? "終了しました" : `あと${Math.ceil((t(s.start) - n) / 86400000)}日`;
+    }
     updateCoupon(s, st);
   });
   const os = stateOf(OSECHI, n);
@@ -627,11 +737,19 @@ function renderToday(n) {
   document.querySelectorAll("[data-today-link],[data-bar-link]").forEach((e) => e.setAttribute("href", "#" + pick.item.id));
 }
 
+let wasBeforeNY;
 function render2027(n) {
   const left = t(NEW_YEAR) - n;
+  const isNY = left <= 0;
+  // ページを開いたまま年が明けたら、その瞬間にお祝いを出す
+  if (isNY && wasBeforeNY === true) playIntro(true);
+  wasBeforeNY = !isNY;
+  document.querySelector("[data-clock]").classList.toggle("is-ny", isNY);
+  if (isNY) document.querySelector("[data-lead]").textContent = "今年もサワイで行こう";
+  const r = hms(left);
+  if (!isNY) { setFlip("d", r.d); setFlip("h", r.h); setFlip("m", r.m); setFlip("s", r.s); }
   document.querySelectorAll("[data-cd2027]").forEach((el) => {
-    if (left <= 0) { el.textContent = "あけましておめでとうございます"; return; }
-    const r = hms(left);
+    if (isNY) { el.textContent = "あけましておめでとうございます"; return; }
     el.innerHTML = `<b>${r.d}</b>日<b>${r.h}</b>時間<b>${pad(r.m)}</b>分<b>${pad(r.s)}</b>秒`;
   });
 }
@@ -658,7 +776,16 @@ function setupBar() {
   new IntersectionObserver(([e]) => bar.classList.toggle("is-show", !e.isIntersecting)).observe(fv);
 }
 
-setupCalendar();
+watchFireworks(document.querySelector('[data-fw="fv"]'), { rate: 750, band: .35 });
+watchFireworks(document.querySelector('[data-fw="osechi"]'), { rate: 1100, band: .25 });
+document.querySelector("[data-replay]").addEventListener("click", () => playIntro(false));
+// 初回だけオープニングを流す（年明け後は HAPPY NEW YEAR だけ）
+try {
+  if (!new URLSearchParams(location.search).has("nointro") && !sessionStorage.getItem("sawaiIntro")) {
+    sessionStorage.setItem("sawaiIntro", "1");
+    playIntro(now() >= t(NEW_YEAR));
+  }
+} catch (e) { playIntro(now() >= t(NEW_YEAR)); }
 setupDots();
 setupBar();
 renderStates();
