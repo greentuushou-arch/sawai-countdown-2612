@@ -49,19 +49,21 @@ a{color:inherit;text-decoration:none}
 .hd p{font-size:14px;font-weight:500;color:var(--red);letter-spacing:.04em;white-space:nowrap}
 
 /* ---------- FV（夜空＋花火） ---------- */
-.fv{background:var(--night);color:var(--cream);padding:40px 20px 52px;text-align:center;position:relative;overflow:hidden}
+.fv{background:var(--night);color:var(--cream);padding:28px 20px 36px;text-align:center;position:relative;overflow:hidden}
 .fv::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--gold) 24px 48px)}
 .fv canvas.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fv>*:not(canvas){position:relative;z-index:1}
 .fv__kicker{display:inline-block;font-size:16px;font-weight:500;letter-spacing:.06em;color:var(--gold);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:4px 14px}
 .fv__kicker .num{font-size:19px}
-.fv h1{margin-top:18px;font-weight:700;line-height:1.2;letter-spacing:.02em}
-.fv h1 .a{display:block;font-size:clamp(32px,9.4vw,64px);white-space:nowrap}
-.fv h1 .b{display:block;font-size:clamp(28px,8.2vw,48px);color:var(--gold);margin-top:6px;white-space:nowrap}
-.fv__lead{margin-top:14px;font-size:17px;font-weight:500}
+.fv h1{margin-top:12px;font-weight:700;line-height:1.2;letter-spacing:.02em}
+.fv h1 .e1{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(76px,24vw,132px);line-height:1;color:#fff;letter-spacing:.02em;white-space:nowrap}
+.fv h1 .e2{display:block;font-family:"Jost",sans-serif;font-weight:600;font-size:clamp(24px,7.4vw,46px);line-height:1.1;color:var(--gold);letter-spacing:.04em;white-space:nowrap;margin-top:6px}
+.fv h1 .a{display:block;font-size:clamp(17px,4.9vw,28px);white-space:nowrap;margin-top:12px}
+
+.fv__lead{margin-top:10px;font-size:17px;font-weight:500}
 
 /* パタパタ時計 */
-.clock{margin-top:28px}
+.clock{margin-top:18px}
 .clock__lb{font-size:16px;font-weight:500;letter-spacing:.1em}
 .clock__lb .num{font-size:22px;color:var(--gold)}
 .clock__row{margin-top:10px;display:flex;justify-content:center;gap:8px}
@@ -70,14 +72,17 @@ a{color:inherit;text-decoration:none}
 .flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--night)}
 .flip.tick span{animation:flip .45s cubic-bezier(.3,.7,.4,1)}
 @keyframes flip{0%{transform:translateY(-55%) scaleY(.4);opacity:0}100%{transform:none;opacity:1}}
-.clock.is-ny .clock__row,.clock.is-ny .clock__lb{display:none}
-.hny-msg{display:none}
-.clock.is-ny .hny-msg{display:block}
-.hny-msg .en{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(96px,30vw,150px);color:#fff;line-height:1}
-.hny-msg .ja{margin-top:8px;font-size:20px;font-weight:700}
+/* 年明け後：カウントダウンまわりは出さない */
+.ny-msg{display:none}
+body.is-ny .fv h1,body.is-ny .fv__lead,body.is-ny .clock,body.is-ny .c321,body.is-ny .replay,body.is-ny .day,body.is-ny .rail--l a[data-nav^="d"]{display:none}
+body.is-ny .ny-msg{display:block;margin-top:26px}
+.ny-msg .y{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(96px,30vw,150px);color:#fff;line-height:1}
+.ny-msg .ja{margin-top:10px;font-size:22px;font-weight:700}
+.ny-msg .sub{margin-top:6px;font-size:16px}
+.ny-msg a{display:inline-block;margin-top:24px;background:var(--gold);color:var(--night);font-weight:700;font-size:17px;padding:14px 28px;border-radius:4px}
 
 /* 3・2・1 */
-.c321{margin-top:34px}
+.c321{margin-top:22px}
 .c321__head{font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--gold)}
 .c321__row{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .c321__row a{display:flex;flex-direction:column;align-items:center;padding:12px 4px 14px;border:1px solid rgba(232,195,114,.6);border-radius:6px;transition:background .2s}
@@ -93,11 +98,11 @@ a{color:inherit;text-decoration:none}
 .c321__row a.is-done{opacity:.4}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .c321__goal{display:block;margin-top:8px;padding:14px 10px;border-radius:6px;background:linear-gradient(90deg,#b8862e,var(--gold),#b8862e);color:var(--night)}
-.c321__goal .en{display:block;font-family:"Jost",sans-serif;font-weight:600;font-size:clamp(26px,8vw,40px);letter-spacing:.08em;line-height:1.1}
+.c321__goal .en{display:block;white-space:nowrap;font-family:"Jost",sans-serif;font-weight:600;font-size:clamp(22px,6.6vw,36px);letter-spacing:.08em;line-height:1.1}
 .c321__goal .ja{display:block;font-size:15px;font-weight:700;margin-top:2px}
-.replay{margin-top:18px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);font:500 15px "Noto Sans JP",sans-serif;padding:2px 0;cursor:pointer}
+.replay{margin-top:12px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);font:500 15px "Noto Sans JP",sans-serif;padding:2px 0;cursor:pointer}
 
-/* オープニング（3→2→1→HAPPY NEW YEAR） */
+/* オープニング（3→2→1→COUNTDOWN SALE ／ 年明けの3秒だけ HAPPY NEW YEAR） */
 .intro{position:fixed;inset:0;z-index:100;background:var(--night);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--cream);text-align:center;transition:opacity .6s}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%}
 .intro.is-out{opacity:0;pointer-events:none}
@@ -106,6 +111,7 @@ a{color:inherit;text-decoration:none}
 @keyframes ipop{0%{transform:scale(2.2);opacity:0}35%{opacity:1}100%{transform:scale(1);opacity:1}}
 .intro__d{position:relative;margin-top:6px;font-size:18px;font-weight:700;min-height:1.6em}
 .intro__ny{position:relative;display:none}
+.intro__ny .sale{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:600;font-size:min(11vw,96px);letter-spacing:.06em;color:var(--gold);line-height:1.05}
 .intro.is-ny .intro__n,.intro.is-ny .intro__d{display:none}
 .intro.is-ny .intro__ny{display:block;animation:ipop .9s cubic-bezier(.2,.8,.3,1)}
 .intro__ny .en{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:500;font-size:min(9.6vw,96px);letter-spacing:.06em;color:var(--gold);line-height:1.05}
@@ -115,7 +121,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 
 /* ---------- 日替わりブロック ---------- */
-.day{padding:56px 20px 60px;text-align:center;border-top:1px solid var(--line);position:relative}
+.day{padding:32px 20px 36px;text-align:center;border-top:1px solid var(--line);position:relative}
 .day:nth-of-type(even){background:var(--paper)}
 .day__date{display:inline-flex;align-items:stretch;border:1px solid var(--ink);background:var(--paper)}
 .day__date .cnt{background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 14px;line-height:1}
@@ -124,29 +130,32 @@ a{color:inherit;text-decoration:none}
 .day__date .dd{font-family:"Jost",sans-serif;font-weight:500;font-size:46px;line-height:1;padding:10px 12px 6px;align-self:center}
 .day__date .w{display:flex;flex-direction:column;justify-content:center;padding-right:14px;font-size:16px;font-weight:700;text-align:left;line-height:1.4}
 .day__date .w span{font-size:14px;font-weight:500;color:var(--ink-2)}
-.state{margin-top:16px;font-size:16px;font-weight:700;min-height:1.6em}
+.state{margin-top:10px;font-size:16px;font-weight:700;min-height:1.6em}
 .state.is-now{color:var(--red)}
 .state .num{font-size:22px;font-weight:500;margin:0 1px}
-.day__pre{margin-top:22px;font-size:15px;font-weight:500;letter-spacing:.12em;color:var(--red)}
+.day__pre{margin-top:10px;font-size:15px;font-weight:500;letter-spacing:.12em;color:var(--red)}
 .day h2{margin-top:8px;font-size:clamp(28px,7.4vw,38px);font-weight:700;line-height:1.35;word-break:auto-phrase}
-.day__sub{margin-top:10px;font-size:17px;font-weight:500}
-.day__photo{margin:26px auto 0;max-width:420px}
+.day__sub{margin-top:6px;font-size:17px;font-weight:500}
+.day__photo{margin:14px auto 0;max-width:420px}
+.day__photo.is-tall{max-width:270px}
 .day__photo img{width:100%;border-radius:4px}
-.day__body{margin-top:20px;font-size:16px;text-align:center}
+.day__body{margin-top:10px;font-size:16px;text-align:center}
 
 /* 特典の表 */
-.perk{margin-top:28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.perk>div{padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.perk{margin-top:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.perk>div{padding:8px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px}
+.perk>div>.lb:first-child,.perk .dots{flex-basis:100%}
+.perk .big+.lb{font-size:22px;font-weight:700}
 .perk>div+div{border-top:1px solid var(--line)}
 .perk .lb{font-size:16px;font-weight:500}
 .perk .lb .num{font-size:20px}
-.perk .big{color:var(--red);font-size:84px}
-.perk .big.bai{font-size:72px}
+.perk .big{color:var(--red);font-size:72px;line-height:1.1}
+.perk .big.bai{font-size:64px}
 .perk .plus{font-size:20px;font-weight:700}
-.perk .plus .num{font-size:60px;font-weight:500;color:var(--red);margin:0 2px}
+.perk .plus .num{font-size:56px;font-weight:500;color:var(--red);margin:0 2px}
 
 /* 76袋のドット */
-.dots{margin:20px auto 0;max-width:420px}
+.dots{margin:12px auto 0;max-width:420px}
 .dots__grid{display:grid;grid-template-columns:repeat(19,1fr);gap:5px}
 .dots__grid i{aspect-ratio:1;border-radius:50%;background:var(--ink-2)}
 .dots__grid i.add{background:var(--red)}
@@ -157,57 +166,57 @@ a{color:inherit;text-decoration:none}
 .dots__lg span.add::before{background:var(--red)}
 
 /* 中身の一覧（罫線） */
-.contents{margin-top:24px;text-align:left;border-top:1px solid var(--line)}
-.contents li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.contents{margin-top:12px;text-align:left;border-top:1px solid var(--line)}
+.contents li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:8px 2px;line-height:1.5;border-bottom:1px solid var(--line);font-size:16px}
 .contents li b{font-weight:700}
 .contents li span{color:var(--ink-2);white-space:nowrap}
 .contents li em{font-style:normal;display:block;font-size:14px;color:var(--ink-2);font-weight:400}
 
 /* 価格 */
-.price{margin-top:28px}
+.price{margin-top:12px}
 .price .was{font-size:16px;color:var(--ink-2)}
 .price .was s{font-family:"Jost";font-size:22px;margin:0 2px}
-.price .now{margin-top:4px;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .now{margin-top:0;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price .now .k{font-size:16px;font-weight:700;background:var(--red);color:#fff;padding:2px 10px;border-radius:2px;align-self:center}
 .price .now b{font-family:"Jost",sans-serif;font-weight:500;font-size:72px;line-height:1;color:var(--red);white-space:nowrap}
 .price .now b small{font-family:"Noto Sans JP";font-size:.4em;font-weight:700;margin-left:2px}
-.price .note{margin-top:6px;font-size:14px;color:var(--ink-2)}
+.price .note{margin-top:2px;font-size:14px;color:var(--ink-2)}
 
 /* ボタン */
-.btns{margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:center}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;min-height:64px;border-radius:4px;font-size:18px;font-weight:700;transition:transform .15s,background .15s}
+.btns{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;min-height:58px;border-radius:4px;font-size:18px;font-weight:700;transition:transform .15s,background .15s}
 .btn--cp{background:var(--red);color:#fff}
 .btn--cp:hover{background:var(--red-dk)}
 .btn--cp .off{font-size:36px}
-.btn--item{border:1px solid var(--ink);background:var(--paper);min-height:56px;font-size:17px}
+.btn--item{border:1px solid var(--ink);background:var(--paper);min-height:50px;font-size:17px}
 .btn--item:hover{background:#fff}
 .btn.is-off{background:#bdb2a5;pointer-events:none}
 .btn-note{font-size:14px;color:var(--ink-2)}
 
 /* レビュー */
-.review{margin-top:22px;font-size:16px;font-weight:500}
+.review{margin-top:10px;font-size:16px;font-weight:500}
 .review .num{font-size:24px;color:var(--red);margin:0 2px}
 .stars{color:var(--red);letter-spacing:2px;font-size:18px}
 
 /* ---------- 珈琲のおせち ---------- */
-.osechi{padding:60px 20px 64px;text-align:center;background:var(--night);overflow:hidden;color:var(--cream);position:relative}
+.osechi{padding:34px 20px 38px;text-align:center;background:var(--night);overflow:hidden;color:var(--cream);position:relative}
 .osechi::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--gold) 24px 48px)}
 .osechi canvas.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .osechi>*:not(canvas){position:relative;z-index:1}
-.hny-band{margin-bottom:26px;line-height:1}
-.hny-band .en{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(30px,9vw,48px);letter-spacing:.08em;color:var(--gold)}
+.hny-band{margin-bottom:14px;line-height:1}
+.hny-band .en{display:block;font-size:clamp(18px,5vw,22px);font-weight:700;letter-spacing:.08em;color:var(--gold)}
 .hny-band .y{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(84px,26vw,150px);color:#fff;margin-top:4px}
 .osechi .term{display:inline-block;border:1px solid var(--cream);padding:6px 16px;font-size:16px;font-weight:500}
 .osechi .term .num{font-size:22px}
-.osechi .pre{margin-top:22px;font-size:17px;font-weight:500;letter-spacing:.1em}
+.osechi .pre{margin-top:10px;font-size:17px;font-weight:500;letter-spacing:.1em}
 .osechi h2{margin-top:6px;font-size:clamp(30px,8vw,42px);font-weight:700;line-height:1.35}
 .osechi h2 em{font-style:normal;color:var(--gold)}
-.osechi .sub{margin-top:10px;font-size:17px}
-.osechi .photo{margin:26px auto 0;max-width:460px}
+.osechi .sub{margin-top:6px;font-size:17px}
+.osechi .photo{margin:14px auto 0;max-width:460px}
 .osechi .photo img{border-radius:4px}
-.osechi .body{margin-top:18px;font-size:16px}
+.osechi .body{margin-top:10px;font-size:16px}
 /* 重箱 */
-.jubako{margin:30px auto 0;max-width:560px;background:var(--red);padding:10px;border-radius:6px}
+.jubako{margin:16px auto 0;max-width:560px;background:var(--red);padding:10px;border-radius:6px}
 .jubako__in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .jubako__box{background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 8px 10px;display:flex;flex-direction:column}
 .jubako__box h3{font-size:16px;font-weight:700;line-height:1.4}
@@ -215,7 +224,7 @@ a{color:inherit;text-decoration:none}
 .jubako__box .img{margin-top:8px;flex:1;display:flex;align-items:center}
 .jubako__box img{width:100%;height:auto}
 .jubako__cap{color:#fff;font-size:15px;font-weight:500;padding-top:8px}
-.rank{margin-top:22px;font-size:16px;font-weight:500}
+.rank{margin-top:10px;font-size:16px;font-weight:500}
 .rank b{color:var(--gold);font-weight:700}
 .osechi .perk{border-color:var(--cream)}
 .osechi .perk>div+div{border-color:rgba(247,238,223,.3)}
@@ -227,11 +236,11 @@ a{color:inherit;text-decoration:none}
 .osechi .btn-note{color:#d8c9b6}
 
 /* ---------- 注意書き・フッター ---------- */
-.notes{padding:44px 20px 40px;font-size:14px;color:var(--ink-2);line-height:1.8}
+.notes{padding:26px 20px 22px;font-size:14px;color:var(--ink-2);line-height:1.8}
 .notes h2{font-size:16px;font-weight:700;color:var(--ink);text-align:center;margin-bottom:12px}
 .notes li{list-style:none;padding-left:1em;text-indent:-1em}
 .notes li::before{content:"・"}
-.ft{text-align:center;padding:28px 20px 120px;border-top:1px solid var(--line)}
+.ft{text-align:center;padding:24px 20px 100px;border-top:1px solid var(--line)}
 .ft img{height:34px;width:auto;margin:0 auto}
 .ft p{margin-top:10px;font-size:14px;color:var(--ink-2)}
 
@@ -267,8 +276,8 @@ a{color:inherit;text-decoration:none}
   .rail--r .today b{display:block;font-size:19px;font-weight:700;line-height:1.4;margin-top:4px}
   .rail--r .today b{color:var(--red)}
   .rail--r .today span{display:inline-block;margin-top:10px;border-bottom:1px solid var(--ink);font-size:15px}
-  .fv{padding-top:48px}
-  .perk .big{font-size:96px}
+  .fv{padding-top:36px}
+  .perk .big{font-size:84px}
   .price .now b{font-size:84px}
 }
 </style>
@@ -307,8 +316,8 @@ a{color:inherit;text-decoration:none}
   <section class="fv">
     <canvas class="fw" data-fw="fv" aria-hidden="true"></canvas>
     <p class="fv__kicker">サワイの日 <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
-    <h1><span class="a">年末カウントダウン</span><span class="b">日替わりスペシャル</span></h1>
-    <p class="fv__lead" data-lead>3・2・1で、2027年へ。<br>毎日ちがう一杯が主役になります</p>
+    <h1><span class="e1">3・2・1</span><span class="e2">COUNTDOWN SALE</span><span class="a">年末カウントダウン 日替わりスペシャル</span></h1>
+    <p class="fv__lead">12/28・29・30の3日間<br>毎日ちがう一杯が主役になります</p>
 
     <div class="clock" data-clock>
       <p class="clock__lb"><span class="num">2027</span>年まで あと</p>
@@ -317,10 +326,6 @@ a{color:inherit;text-decoration:none}
         <div class="clock__u"><div class="flip" data-flip="h"><span>00</span></div>時間</div>
         <div class="clock__u"><div class="flip" data-flip="m"><span>00</span></div>分</div>
         <div class="clock__u"><div class="flip" data-flip="s"><span>00</span></div>秒</div>
-      </div>
-      <div class="hny-msg">
-        <p class="en">2027</p>
-        <p class="ja">あけましておめでとうございます</p>
       </div>
     </div>
 
@@ -331,9 +336,15 @@ a{color:inherit;text-decoration:none}
         <a href="#d29" data-nav="d29"><span class="n">2</span><span class="d"><span class="num">12/29</span>(火)</span><span class="t">特別な一杯<br>2,026円OFF</span><span class="st" data-st="d29"></span></a>
         <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">2027年福袋<br>ポイント15倍</span><span class="st" data-st="d30"></span></a>
       </div>
-      <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">HAPPY NEW YEAR 2027</span><span class="ja">新年の朝は 珈琲のおせちで（1/2まで）</span></a>
+      <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">COUNTDOWN TO 2027</span><span class="ja">新年の朝は 珈琲のおせちで（1/2まで）</span></a>
     </nav>
-    <button type="button" class="replay" data-replay>年明けの瞬間をもう一度見る</button>
+    <button type="button" class="replay" data-replay>カウントダウンをもう一度見る</button>
+    <div class="ny-msg">
+      <p class="y">2027</p>
+      <p class="ja">あけましておめでとうございます</p>
+      <p class="sub">本年も澤井珈琲をよろしくお願いいたします</p>
+      <a href="#osechi">珈琲のおせちは1/2(土)まで</a>
+    </div>
   </section>
 
   <!-- ================= 12/28 ================= -->
@@ -343,7 +354,7 @@ a{color:inherit;text-decoration:none}
     <p class="day__pre">一年間のご愛顧に感謝を込めて</p>
     <h2>ありがとう2026年</h2>
     <p class="day__sub">当店人気No.1銘柄 やくもブレンドを<br>いつもより26杯多くお届けします</p>
-    <div class="day__photo"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"></div>
+    <div class="day__photo is-tall"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"></div>
 
     <div class="perk">
       <div>
@@ -383,7 +394,7 @@ a{color:inherit;text-decoration:none}
     <p class="day__pre">一年頑張った自分へのご褒美に</p>
     <h2>2026年の締めくくりを<br>特別な一杯で</h2>
     <p class="day__sub">ブルーマウンテンNo.1ブレンドを含む<br>贅沢な3種を60袋たっぷりと</p>
-    <div class="day__photo"><img src="img/special.jpg" alt="ブルーマウンテンNo.1ブレンドなど3種のドリップバッグとコーヒー" width="660" height="1010" loading="lazy"></div>
+    <div class="day__photo is-tall"><img src="img/special.jpg" alt="ブルーマウンテンNo.1ブレンドなど3種のドリップバッグとコーヒー" width="660" height="1010" loading="lazy"></div>
 
     <div class="perk">
       <div>
@@ -455,7 +466,7 @@ a{color:inherit;text-decoration:none}
   <!-- ================= 珈琲のおせち ================= -->
   <section class="osechi" id="osechi" data-day="osechi">
     <canvas class="fw" data-fw="osechi" aria-hidden="true"></canvas>
-    <p class="hny-band"><span class="en">HAPPY NEW YEAR</span><span class="y">2027</span></p>
+    <p class="hny-band"><span class="en">新しい年も、澤井珈琲と</span><span class="y">2027</span></p>
     <p class="term">年末年始ずっと <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
     <p class="pre">さよなら2026年</p>
     <h2>新年の朝は<br><em>珈琲のおせち</em>で</h2>
@@ -637,37 +648,54 @@ function setFlip(key, val) {
   el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
 }
 
-/* ===== オープニング 3→2→1→HAPPY NEW YEAR ===== */
-let introBusy = false;
-function playIntro(onlyNewYear) {
-  if (REDUCED || introBusy) return;
-  introBusy = true;
+/* ===== オープニング =====
+   mode "sale"   : 3→2→1→COUNTDOWN SALE（ページを開いたとき・もう一度見る）
+   mode "newyear": 12/31 23:59:57 からの本当の3秒 → HAPPY NEW YEAR 2027（開いたまま年を越した人だけ） */
+let closeIntro = null;
+function playIntro(mode, leftMs) {
+  if (REDUCED) return;
+  if (closeIntro) closeIntro(true);
+  const isNY = mode === "newyear";
   const box = document.createElement("div");
   box.className = "intro";
   box.innerHTML = '<canvas></canvas><p class="intro__n"></p><p class="intro__d"></p>' +
-    '<div class="intro__ny"><p class="en">HAPPY NEW YEAR</p><p class="y">2027</p><p class="ja">今年もサワイで行こう</p></div>' +
+    (isNY
+      ? '<div class="intro__ny"><p class="en">HAPPY NEW YEAR</p><p class="y">2027</p><p class="ja">今年もサワイで行こう</p></div>'
+      : '<div class="intro__ny"><p class="sale">COUNTDOWN SALE</p><p class="ja">年末カウントダウン 日替わりスペシャル</p></div>') +
     '<button type="button" class="intro__skip">とばす</button>';
   document.body.appendChild(box);
   const fw = createFireworks(box.querySelector("canvas"), { rate: 260, band: .5 });
   const num = box.querySelector(".intro__n");
   const day = box.querySelector(".intro__d");
   const timers = [];
-  const close = () => {
+  const close = (now) => {
     timers.forEach(clearTimeout);
+    closeIntro = null;
+    if (now) { fw.stop(); box.remove(); return; }
     box.classList.add("is-out");
-    setTimeout(() => { fw.stop(); box.remove(); introBusy = false; }, 650);
+    setTimeout(() => { fw.stop(); box.remove(); }, 650);
   };
-  box.querySelector(".intro__skip").addEventListener("click", close);
-  const steps = onlyNewYear ? [] : [["3", "12/28 やくもブレンド 26杯増量"], ["2", "12/29 特別な一杯 2,026円OFF"], ["1", "12/30 2027年福袋 ポイント15倍"]];
-  steps.forEach(([n, d], i) => timers.push(setTimeout(() => {
+  closeIntro = close;
+  box.querySelector(".intro__skip").addEventListener("click", () => close());
+  const show = (n, d) => {
     num.textContent = n; day.textContent = d;
     num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
-  }, i * 850)));
-  timers.push(setTimeout(() => {
-    box.classList.add("is-ny");
-    fw.start(); fw.finale(10);
-  }, steps.length * 850));
-  timers.push(setTimeout(close, steps.length * 850 + 3400));
+  };
+  const finale = () => { box.classList.add("is-ny"); fw.start(); fw.finale(isNY ? 14 : 8); };
+  if (isNY) {
+    // 実際の残り秒に合わせて 3・2・1
+    [3, 2, 1].forEach((k) => {
+      const at = leftMs - k * 1000;
+      if (at > -1000) timers.push(setTimeout(() => show(String(k), "2026年、最後の一杯に"), Math.max(0, at)));
+    });
+    timers.push(setTimeout(finale, Math.max(0, leftMs)));
+    timers.push(setTimeout(() => close(), Math.max(0, leftMs) + 8000));
+  } else {
+    [["3", "12/28 やくもブレンド 26杯増量"], ["2", "12/29 特別な一杯 2,026円OFF"], ["1", "12/30 2027年福袋 ポイント15倍"]]
+      .forEach(([n, d], i) => timers.push(setTimeout(() => show(n, d), i * 850)));
+    timers.push(setTimeout(finale, 3 * 850));
+    timers.push(setTimeout(() => close(), 3 * 850 + 3000));
+  }
 }
 
 /* ===== 3状態の表示 ===== */
@@ -739,15 +767,15 @@ function renderToday(n) {
   document.querySelectorAll("[data-today-link],[data-bar-link]").forEach((e) => e.setAttribute("href", "#" + pick.item.id));
 }
 
-let wasBeforeNY;
+let wasBeforeNY, nyArmed = false;
 function render2027(n) {
   const left = t(NEW_YEAR) - n;
   const isNY = left <= 0;
   // ページを開いたまま年が明けたら、その瞬間にお祝いを出す
-  if (isNY && wasBeforeNY === true) playIntro(true);
+  // 開いたまま年越しを迎える人には、本当の最後の3秒から HAPPY NEW YEAR
+  if (!isNY && left <= 3500 && !nyArmed) { nyArmed = true; playIntro("newyear", left); }
   wasBeforeNY = !isNY;
-  document.querySelector("[data-clock]").classList.toggle("is-ny", isNY);
-  if (isNY) document.querySelector("[data-lead]").textContent = "今年もサワイで行こう";
+  document.body.classList.toggle("is-ny", isNY);
   const r = hms(left);
   if (!isNY) { setFlip("d", r.d); setFlip("h", r.h); setFlip("m", r.m); setFlip("s", r.s); }
   document.querySelectorAll("[data-cd2027]").forEach((el) => {
@@ -780,14 +808,14 @@ function setupBar() {
 
 watchFireworks(document.querySelector('[data-fw="fv"]'), { rate: 750, band: .35 });
 watchFireworks(document.querySelector('[data-fw="osechi"]'), { rate: 1100, band: .25 });
-document.querySelector("[data-replay]").addEventListener("click", () => playIntro(false));
-// 初回だけオープニングを流す（年明け後は HAPPY NEW YEAR だけ）
+document.querySelector("[data-replay]").addEventListener("click", () => playIntro("sale"));
+// 初回だけオープニングを流す（年明け後はカウントダウン自体を出さない）
 try {
   if (!new URLSearchParams(location.search).has("nointro") && !sessionStorage.getItem("sawaiIntro")) {
     sessionStorage.setItem("sawaiIntro", "1");
-    playIntro(now() >= t(NEW_YEAR));
+    if (now() < t(NEW_YEAR)) playIntro("sale");
   }
-} catch (e) { playIntro(now() >= t(NEW_YEAR)); }
+} catch (e) { if (now() < t(NEW_YEAR)) playIntro("sale"); }
 setupDots();
 setupBar();
 renderStates();
