@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>年末カウントダウン 日替わりスペシャル｜澤井珈琲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7eedf;      /* 地色 */
+  --paper:#fffaf2;      /* 日めくりの紙 */
+  --red:#c4161c;        /* 澤井の赤 */
+  --red-dk:#a01116;
+  --ink:#2b1b14;        /* 珈琲色 */
+  --ink-2:#5a463b;
+  --line:#dccbb3;
+  --col:680px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:"Noto Sans JP",sans-serif;font-weight:400;color:var(--ink);background:var(--cream);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.num{font-family:"Jost",sans-serif}
+.nowrap{white-space:nowrap}
+.wrap{max-width:var(--col);margin:0 auto;background:var(--cream);position:relative}
+
+/* ---------- 共通：割引表記 ---------- */
+.off{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
+.off>b{font-family:"Jost",sans-serif;font-weight:500;font-size:1em;line-height:.8;letter-spacing:-.02em}
+.off__u{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.04em;margin-left:.05em}
+.off__u i{font-style:normal;display:block;line-height:.9}
+.off__u .p{font-family:"Jost",sans-serif;font-weight:500;font-size:.6em}
+.off__u .y{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.5em;line-height:1}
+.off__u .o{font-family:"Jost",sans-serif;font-weight:600;font-size:.4em;letter-spacing:.02em}
+.bai{display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1}
+.bai small{font-size:.38em;font-weight:500;margin-right:.15em}
+.bai b{font-family:"Jost",sans-serif;font-weight:500}
+.bai span{font-size:.5em;font-weight:700}
+
+/* ---------- ヘッダー ---------- */
+.hd{position:sticky;top:0;z-index:30;background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.hd img{height:26px;width:auto}
+.hd p{font-size:14px;font-weight:500;color:var(--red);letter-spacing:.04em;white-space:nowrap}
+
+/* ---------- FV ---------- */
+.fv{padding:36px 20px 52px;text-align:center;position:relative;overflow:hidden}
+.fv::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--paper) 24px 48px)}
+.fv__kicker{display:inline-block;font-size:16px;font-weight:500;letter-spacing:.06em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 14px;margin-top:8px}
+.fv__kicker .num{font-size:19px;font-weight:500}
+.fv h1{margin-top:18px;font-weight:700;line-height:1.2;letter-spacing:.02em}
+.fv h1 .a{display:block;font-size:clamp(32px,9.4vw,64px);white-space:nowrap}
+.fv h1 .b{display:block;font-size:clamp(28px,8.2vw,48px);white-space:nowrap;color:var(--red);margin-top:6px}
+.fv__lead{margin-top:16px;font-size:17px;font-weight:500}
+
+/* 日めくり */
+.cal{position:relative;width:min(300px,78vw);margin:30px auto 0;aspect-ratio:3/3.55;perspective:1200px}
+.cal__sheet{position:absolute;inset:0;background:var(--paper);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.cal__sheet.back2{transform:translate(12px,12px)}
+.cal__sheet.back1{transform:translate(6px,6px)}
+.cal__top{width:100%;background:var(--red);color:#fff;padding:16px 0 8px;font-size:15px;font-weight:500;letter-spacing:.12em;position:relative}
+.cal__top::before,.cal__top::after{content:"";position:absolute;top:-6px;width:12px;height:20px;border-radius:6px;background:var(--ink)}
+.cal__top::before{left:30%}.cal__top::after{right:30%}
+.cal__month{margin-top:12px;font-size:17px;font-weight:500;color:var(--ink-2)}
+.cal__month .num{font-size:22px}
+.cal__day{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(108px,30vw,148px);line-height:.95;color:var(--ink)}
+.cal__sheet.is-holiday .cal__day{color:var(--red)}
+.cal__dow{font-size:17px;font-weight:500;margin-top:2px}
+.cal__what{margin-top:auto;width:100%;border-top:1px dashed var(--line);padding:10px 8px 14px;font-size:16px;font-weight:700;color:var(--red)}
+.cal__peel{z-index:3;transform-origin:50% 0;animation:peel 1.3s cubic-bezier(.5,0,.6,1) .7s forwards}
+@keyframes peel{
+  0%{transform:rotateX(0)}
+  55%{transform:rotateX(-70deg) translateY(-6px);opacity:1}
+  100%{transform:rotateX(-110deg) translateY(-60px);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.cal__peel{display:none}}
+
+/* 3日間のならび */
+.line3{margin-top:40px;border-top:1px solid var(--ink)}
+.line3 a{display:grid;grid-template-columns:76px 1fr 22px;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left}
+.line3 .d{font-family:"Jost",sans-serif;font-weight:500;font-size:30px;line-height:1;text-align:center}
+.line3 .d small{display:block;font-family:"Noto Sans JP";font-size:14px;font-weight:500;margin-top:4px}
+.line3 .t{font-size:17px;font-weight:700;line-height:1.45}
+.line3 .t span{display:block;font-size:15px;font-weight:400;color:var(--ink-2)}
+.line3 .arr{width:10px;height:10px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg)}
+.line3 a.is-now{background:var(--paper)}
+.line3 a.is-now .d{color:var(--red)}
+.line3 a.is-done{opacity:.45}
+.line3 .tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--red);padding:0 8px;border-radius:2px;margin-left:6px;vertical-align:2px}
+.line3 a.osechi-row .d{font-size:16px;line-height:1.3}
+
+/* 2027までのカウントダウン */
+.to2027{margin-top:32px;background:var(--ink);color:var(--cream);padding:18px 16px;border-radius:4px}
+.to2027 p{font-size:15px;font-weight:500;letter-spacing:.08em}
+.to2027 .cd{margin-top:2px;font-size:18px;font-weight:500}
+.to2027 .cd{white-space:nowrap}
+.to2027 .cd b{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1.1;margin:0 2px 0 5px}
+
+/* ---------- 日替わりブロック ---------- */
+.day{padding:56px 20px 60px;text-align:center;border-top:1px solid var(--line);position:relative}
+.day:nth-of-type(even){background:var(--paper)}
+.day__date{display:inline-flex;align-items:stretch;border:1px solid var(--ink);background:var(--paper)}
+.day__date .m{background:var(--red);color:#fff;font-size:15px;font-weight:500;writing-mode:vertical-rl;padding:8px 6px;letter-spacing:.1em}
+.day__date .dd{font-family:"Jost",sans-serif;font-weight:500;font-size:64px;line-height:1;padding:6px 14px 2px}
+.day__date .w{display:flex;flex-direction:column;justify-content:center;padding-right:14px;font-size:16px;font-weight:700;text-align:left;line-height:1.4}
+.day__date .w span{font-size:14px;font-weight:500;color:var(--ink-2)}
+.state{margin-top:16px;font-size:16px;font-weight:700;min-height:1.6em}
+.state.is-now{color:var(--red)}
+.state .num{font-size:22px;font-weight:500;margin:0 1px}
+.day__pre{margin-top:22px;font-size:15px;font-weight:500;letter-spacing:.12em;color:var(--red)}
+.day h2{margin-top:8px;font-size:clamp(28px,7.4vw,38px);font-weight:700;line-height:1.35;word-break:auto-phrase}
+.day__sub{margin-top:10px;font-size:17px;font-weight:500}
+.day__photo{margin:26px auto 0;max-width:420px}
+.day__photo img{width:100%;border-radius:4px}
+.day__body{margin-top:20px;font-size:16px;text-align:center}
+
+/* 特典の表 */
+.perk{margin-top:28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.perk>div{padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.perk>div+div{border-top:1px solid var(--line)}
+.perk .lb{font-size:16px;font-weight:500}
+.perk .lb .num{font-size:20px}
+.perk .big{color:var(--red);font-size:84px}
+.perk .big.bai{font-size:72px}
+.perk .plus{font-size:20px;font-weight:700}
+.perk .plus .num{font-size:60px;font-weight:500;color:var(--red);margin:0 2px}
+
+/* 76袋のドット */
+.dots{margin:20px auto 0;max-width:420px}
+.dots__grid{display:grid;grid-template-columns:repeat(19,1fr);gap:5px}
+.dots__grid i{aspect-ratio:1;border-radius:50%;background:var(--ink-2)}
+.dots__grid i.add{background:var(--red)}
+.dots.is-on .dots__grid i.add{animation:pop .4s ease both}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.dots__lg{display:flex;justify-content:center;gap:18px;margin-top:10px;font-size:15px;font-weight:500}
+.dots__lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink-2);margin-right:6px;vertical-align:-1px}
+.dots__lg span.add::before{background:var(--red)}
+
+/* 中身の一覧（罫線） */
+.contents{margin-top:24px;text-align:left;border-top:1px solid var(--line)}
+.contents li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.contents li b{font-weight:700}
+.contents li span{color:var(--ink-2);white-space:nowrap}
+.contents li em{font-style:normal;display:block;font-size:14px;color:var(--ink-2);font-weight:400}
+
+/* 価格 */
+.price{margin-top:28px}
+.price .was{font-size:16px;color:var(--ink-2)}
+.price .was s{font-family:"Jost";font-size:22px;margin:0 2px}
+.price .now{margin-top:4px;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .now .k{font-size:16px;font-weight:700;background:var(--red);color:#fff;padding:2px 10px;border-radius:2px;align-self:center}
+.price .now b{font-family:"Jost",sans-serif;font-weight:500;font-size:72px;line-height:1;color:var(--red);white-space:nowrap}
+.price .now b small{font-family:"Noto Sans JP";font-size:.4em;font-weight:700;margin-left:2px}
+.price .note{margin-top:6px;font-size:14px;color:var(--ink-2)}
+
+/* ボタン */
+.btns{margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;min-height:64px;border-radius:4px;font-size:18px;font-weight:700;transition:transform .15s,background .15s}
+.btn--cp{background:var(--red);color:#fff}
+.btn--cp:hover{background:var(--red-dk)}
+.btn--cp .off{font-size:36px}
+.btn--item{border:1px solid var(--ink);background:var(--paper);min-height:56px;font-size:17px}
+.btn--item:hover{background:#fff}
+.btn.is-off{background:#bdb2a5;pointer-events:none}
+.btn-note{font-size:14px;color:var(--ink-2)}
+
+/* レビュー */
+.review{margin-top:22px;font-size:16px;font-weight:500}
+.review .num{font-size:24px;color:var(--red);margin:0 2px}
+.stars{color:var(--red);letter-spacing:2px;font-size:18px}
+
+/* ---------- 珈琲のおせち ---------- */
+.osechi{padding:60px 20px 64px;text-align:center;background:var(--ink);color:var(--cream);position:relative}
+.osechi::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--cream) 24px 48px)}
+.osechi .term{display:inline-block;border:1px solid var(--cream);padding:6px 16px;font-size:16px;font-weight:500}
+.osechi .term .num{font-size:22px}
+.osechi .pre{margin-top:22px;font-size:17px;font-weight:500;letter-spacing:.1em}
+.osechi h2{margin-top:6px;font-size:clamp(30px,8vw,42px);font-weight:700;line-height:1.35}
+.osechi h2 em{font-style:normal;color:#f0b9a6}
+.osechi .sub{margin-top:10px;font-size:17px}
+.osechi .photo{margin:26px auto 0;max-width:460px}
+.osechi .photo img{border-radius:4px}
+.osechi .body{margin-top:18px;font-size:16px}
+/* 重箱 */
+.jubako{margin:30px auto 0;max-width:560px;background:var(--red);padding:10px;border-radius:6px}
+.jubako__in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jubako__box{background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 8px 10px;display:flex;flex-direction:column}
+.jubako__box h3{font-size:16px;font-weight:700;line-height:1.4}
+.jubako__box p{font-size:14px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+.jubako__box .img{margin-top:8px;flex:1;display:flex;align-items:center}
+.jubako__box img{width:100%;height:auto}
+.jubako__cap{color:#fff;font-size:15px;font-weight:500;padding-top:8px}
+.rank{margin-top:22px;font-size:16px;font-weight:500}
+.rank b{color:#f0b9a6;font-weight:700}
+.osechi .perk{border-color:var(--cream)}
+.osechi .perk>div+div{border-color:rgba(247,238,223,.3)}
+.osechi .perk .big,.osechi .perk .plus .num,.osechi .price .now b{color:#fff}
+.osechi .price .was,.osechi .price .note{color:#d8c9b6}
+.osechi .price .now .k{background:var(--cream);color:var(--red)}
+.osechi .btn--item{background:transparent;color:var(--cream);border-color:var(--cream)}
+.osechi .btn--item:hover{background:rgba(255,255,255,.08)}
+.osechi .btn-note{color:#d8c9b6}
+
+/* ---------- 注意書き・フッター ---------- */
+.notes{padding:44px 20px 40px;font-size:14px;color:var(--ink-2);line-height:1.8}
+.notes h2{font-size:16px;font-weight:700;color:var(--ink);text-align:center;margin-bottom:12px}
+.notes li{list-style:none;padding-left:1em;text-indent:-1em}
+.notes li::before{content:"・"}
+.ft{text-align:center;padding:28px 20px 120px;border-top:1px solid var(--line)}
+.ft img{height:34px;width:auto;margin:0 auto}
+.ft p{margin-top:10px;font-size:14px;color:var(--ink-2)}
+
+/* ---------- SP下部バー ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .3s}
+.bar.is-show{transform:none}
+.bar__txt{flex:1;font-size:14px;font-weight:500;line-height:1.4}
+.bar__txt b{display:block;font-size:16px;font-weight:700;color:var(--red)}
+.bar a{flex:0 0 auto;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:12px 18px;border-radius:4px}
+
+/* ---------- PC 両脇 ---------- */
+.rail{display:none}
+@media (min-width:1180px){
+  body{background:#efe2cd}
+  .wrap{box-shadow:0 0 0 1px var(--line)}
+  .bar{display:none}
+  .rail{display:block;position:fixed;top:120px;width:calc((100vw - var(--col))/2 - 60px);max-width:260px;font-size:15px}
+  .rail--l{right:calc(50% + var(--col)/2 + 36px)}
+  .rail--r{left:calc(50% + var(--col)/2 + 36px);text-align:center}
+  .rail h3{font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--red);border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+  .rail--l a{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);font-weight:500;line-height:1.4}
+  .rail--l a .num{font-size:22px;width:72px;text-align:center;flex:0 0 auto;white-space:nowrap}
+  .rail--l a.is-now{color:var(--red)}
+  .rail--l a.is-done{opacity:.45}
+  .rail--l a:hover{background:var(--cream)}
+  .rail--r .box{background:var(--paper);border:1px solid var(--line);padding:18px 14px}
+  .rail--r .box p{font-size:15px;font-weight:500}
+  .rail--r .box .cd{font-size:15px;margin-top:4px;white-space:nowrap}
+  .rail--r .box .cd b{font-family:"Jost";font-weight:500;font-size:30px;margin:0 1px 0 3px}
+  .rail--r .today{margin-top:16px;background:var(--red);color:#fff;padding:18px 14px;display:block;border-radius:4px}
+  .rail--r .today small{display:block;font-size:14px;font-weight:500}
+  .rail--r .today b{display:block;font-size:19px;font-weight:700;line-height:1.4;margin-top:4px}
+  .rail--r .today span{display:inline-block;margin-top:10px;border-bottom:1px solid #fff;font-size:15px}
+  .fv{padding-top:48px}
+  .perk .big{font-size:96px}
+  .price .now b{font-size:84px}
+}
+</style>
+</head>
+<body>
+
+<!-- PC左：メニュー -->
+<nav class="rail rail--l" aria-label="ページ内メニュー">
+  <h3>日替わりスペシャル</h3>
+  <a href="#d28" data-nav="d28"><span class="num">12/28</span>ありがとう2026年<br>やくもブレンド増量</a>
+  <a href="#d29" data-nav="d29"><span class="num">12/29</span>締めくくりの特別な一杯</a>
+  <a href="#d30" data-nav="d30"><span class="num">12/30</span>2027年福袋</a>
+  <a href="#osechi" data-nav="osechi"><span class="num">〜1/2</span>年末年始ずっと<br>珈琲のおせち</a>
+</nav>
+
+<!-- PC右：カウントダウン -->
+<aside class="rail rail--r">
+  <div class="box">
+    <p>2027年まで あと</p>
+    <p class="cd" data-cd2027></p>
+  </div>
+  <a class="today" href="#d28" data-today-link>
+    <small data-today-lb>12/28(月)スタート</small>
+    <b data-today-name>やくもブレンド 26杯増量</b>
+    <span>くわしく見る</span>
+  </a>
+</aside>
+
+<div class="wrap">
+  <header class="hd">
+    <a href="https://www.rakuten.co.jp/sawaicoffee-tea/" target="_blank" rel="noopener"><img src="img/logo.png" alt="澤井珈琲" width="160" height="30"></a>
+    <p>年末カウントダウン</p>
+  </header>
+
+  <!-- ================= FV ================= -->
+  <section class="fv">
+    <p class="fv__kicker">サワイの日 <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
+    <h1><span class="a">年末カウントダウン</span><span class="b">日替わりスペシャル</span></h1>
+    <p class="fv__lead">12月28日・29日・30日の3日間<br>毎日ちがう一杯が主役になります</p>
+
+    <div class="cal" aria-hidden="true">
+      <div class="cal__sheet back2"></div>
+      <div class="cal__sheet back1"></div>
+      <div class="cal__sheet" data-cal="main">
+        <div class="cal__top">年末カウントダウン</div>
+        <p class="cal__month"><span class="num">2026</span>年 <span class="num">12</span>月</p>
+        <p class="cal__day" data-cal-day>28</p>
+        <p class="cal__dow" data-cal-dow>月曜日</p>
+        <p class="cal__what" data-cal-what>やくもブレンド 26杯増量</p>
+      </div>
+      <div class="cal__sheet cal__peel" data-cal="peel">
+        <div class="cal__top">年末カウントダウン</div>
+        <p class="cal__month"><span class="num">2026</span>年 <span class="num">12</span>月</p>
+        <p class="cal__day is-holiday" data-peel-day>27</p>
+        <p class="cal__dow" data-peel-dow>日曜日</p>
+        <p class="cal__what" data-peel-what>サワイの日 はじまり</p>
+      </div>
+    </div>
+
+    <nav class="line3" aria-label="3日間の主役">
+      <a href="#d28" data-nav="d28"><span class="d">28<small>月曜日</small></span><span class="t">やくもブレンド 26杯増量<span>ありがとう2026年</span></span><i class="arr"></i></a>
+      <a href="#d29" data-nav="d29"><span class="d">29<small>火曜日</small></span><span class="t">特別な一杯 2,026円OFF<span>2026年の締めくくりに</span></span><i class="arr"></i></a>
+      <a href="#d30" data-nav="d30"><span class="d">30<small>水曜日</small></span><span class="t">2027年福袋 ポイント15倍<span>2027年も、サワイで行こう</span></span><i class="arr"></i></a>
+      <a href="#osechi" data-nav="osechi" class="osechi-row"><span class="d">1/2<br>まで</span><span class="t">珈琲のおせち 30種<span>年末年始ずっと</span></span><i class="arr"></i></a>
+    </nav>
+
+    <div class="to2027">
+      <p>2027年まで あと</p>
+      <p class="cd" data-cd2027></p>
+    </div>
+  </section>
+
+  <!-- ================= 12/28 ================= -->
+  <section class="day" id="d28" data-day="d28">
+    <div class="day__date"><span class="m">12月</span><span class="dd">28</span><span class="w">月曜日<span>1日かぎり</span></span></div>
+    <p class="state" data-state></p>
+    <p class="day__pre">一年間のご愛顧に感謝を込めて</p>
+    <h2>ありがとう2026年</h2>
+    <p class="day__sub">当店人気No.1銘柄 やくもブレンドを<br>いつもより26杯多くお届けします</p>
+    <div class="day__photo"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"></div>
+
+    <div class="perk">
+      <div>
+        <p class="lb">2026年にちなんで</p>
+        <p class="plus"><span class="num">26</span>杯増量</p>
+        <div class="dots" data-dots>
+          <div class="dots__grid"></div>
+          <p class="dots__lg"><span>いつもの50袋</span><span class="add">増量の26袋</span></p>
+        </div>
+      </div>
+      <div>
+        <p class="lb">さらに</p>
+        <p class="big"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
+        <p class="lb">クーポン</p>
+      </div>
+    </div>
+
+    <p class="day__body">グアテマラSHBをベースにした、花のような香りと気品ある旨みのブレンド。酸味ひかえめで苦味もほどよく、毎日飲んでも飽きない澤井珈琲の看板です。</p>
+
+    <div class="price">
+      <p class="was">通常 50袋 <s>3,680</s>円</p>
+      <p class="now"><span class="k">76袋で</span><b>3,420<small>円</small></b></p>
+      <p class="note">送料無料・税込／260円OFFクーポン利用時</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--cp" data-coupon="d28" href="#"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/dp-yakumofuku100/" target="_blank" rel="noopener">やくもブレンドの商品ページへ</a>
+      <p class="btn-note">クーポンを獲得してからご購入ください</p>
+    </div>
+    <p class="review"><span class="stars">★★★★★</span> レビュー <span class="num">2,007</span>件</p>
+  </section>
+
+  <!-- ================= 12/29 ================= -->
+  <section class="day" id="d29" data-day="d29">
+    <div class="day__date"><span class="m">12月</span><span class="dd">29</span><span class="w">火曜日<span>1日かぎり</span></span></div>
+    <p class="state" data-state></p>
+    <p class="day__pre">一年頑張った自分へのご褒美に</p>
+    <h2>2026年の締めくくりを<br>特別な一杯で</h2>
+    <p class="day__sub">ブルーマウンテンNo.1ブレンドを含む<br>贅沢な3種を60袋たっぷりと</p>
+    <div class="day__photo"><img src="img/special.jpg" alt="ブルーマウンテンNo.1ブレンドなど3種のドリップバッグとコーヒー" width="660" height="1010" loading="lazy"></div>
+
+    <div class="perk">
+      <div>
+        <p class="lb">2026年にちなんで</p>
+        <p class="big"><span class="off"><b>2,026</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
+        <p class="lb">クーポン</p>
+      </div>
+    </div>
+
+    <ul class="contents">
+      <li><b>ブルーマウンテンNo.1ブレンド<em>コーヒーの王様を使った上品な一杯</em></b><span>20袋</span></li>
+      <li><b>エメラルドマウンテンブレンド<em>花のような香りと上品なコク</em></b><span>20袋</span></li>
+      <li><b>モカ・レディー<em>甘い香りとプラムのような果実感</em></b><span>20袋</span></li>
+    </ul>
+
+    <div class="price">
+      <p class="was">通常 <s>5,980</s>円</p>
+      <p class="now"><span class="k">クーポン利用で</span><b>3,954<small>円</small></b></p>
+      <p class="note">送料無料・税込／2,026円OFFクーポン利用時</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--cp" data-coupon="d29" href="#"><span class="off"><b>2,026</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/saledripbag2/" target="_blank" rel="noopener">3種60袋の商品ページへ</a>
+      <p class="btn-note">クーポンを獲得してからご購入ください</p>
+    </div>
+    <p class="review"><span class="stars">★★★★★</span> <span class="num">4.80</span> レビュー<span class="num">3,590</span>件</p>
+  </section>
+
+  <!-- ================= 12/30 ================= -->
+  <section class="day" id="d30" data-day="d30">
+    <div class="day__date"><span class="m">12月</span><span class="dd">30</span><span class="w">水曜日<span>1日かぎり</span></span></div>
+    <p class="state" data-state></p>
+    <p class="day__pre">2026年、最後の一杯。<br>2027年、最初の一杯。</p>
+    <h2>2027年も<br>サワイで行こう</h2>
+    <p class="day__sub">ブルーマウンテンNo.1ブレンドと<br>縁起のよい紅白のブレンドを詰めた福袋</p>
+    <div class="day__photo"><img src="img/fukubukuro.jpg" alt="2027年福袋に入る4種のドリップバッグ" width="900" height="270" loading="lazy"></div>
+
+    <div class="perk">
+      <div>
+        <p class="lb">サワイの日にちなんで</p>
+        <p class="big"><span class="off"><b>381</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
+        <p class="lb">クーポン</p>
+      </div>
+      <div>
+        <p class="lb">さらに</p>
+        <p class="big bai"><small>ポイント</small><b>15</b><span>倍</span></p>
+      </div>
+    </div>
+
+    <ul class="contents">
+      <li><b>ブルーマウンテンNo.1ブレンド<em>上品な口当たりと優雅な香り</em></b><span>4袋</span></li>
+      <li><b>プレミアムゴールド<em>熟したフルーツのような甘い香り</em></b><span>4袋</span></li>
+      <li><b>紅のブレンド<em>深いコクと力強い香りの深煎り</em></b><span>4袋</span></li>
+      <li><b>白のブレンド<em>ふんわりやさしい口当たり</em></b><span>4袋</span></li>
+    </ul>
+
+    <div class="price">
+      <p class="was">通常 <s>2,027</s>円</p>
+      <p class="now"><span class="k">クーポン利用で</span><b>1,646<small>円</small></b></p>
+      <p class="note">送料無料・税込／381円OFFクーポン利用時</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--cp" data-coupon="d30" href="#"><span class="off"><b>381</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/newyear16p/" target="_blank" rel="noopener">2027年福袋の商品ページへ</a>
+      <p class="btn-note">クーポンを獲得してからご購入ください</p>
+    </div>
+  </section>
+
+  <!-- ================= 珈琲のおせち ================= -->
+  <section class="osechi" id="osechi" data-day="osechi">
+    <p class="term">年末年始ずっと <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
+    <p class="pre">さよなら2026年</p>
+    <h2>新年の朝は<br><em>珈琲のおせち</em>で</h2>
+    <p class="sub">最高の一年を、最高の一杯から。</p>
+    <div class="photo"><img src="img/osechi.jpg" alt="赤いカップのコーヒーとドリップバッグ" width="720" height="576" loading="lazy"></div>
+    <p class="body">澤井珈琲がこれまで焙煎してきた銘柄から、個性のちがう30種類をひと袋ずつ。1日1袋で、ちょうどひと月。毎日ちがう一杯で「わたしの一杯」が見つかります。</p>
+
+    <div class="jubako">
+      <div class="jubako__in">
+        <div class="jubako__box"><h3>まろやか<br>やさしい</h3><p>苦味ひかえめ</p><div class="img"><img src="img/type-mild.jpg" alt="まろやか・やさしいタイプの銘柄" loading="lazy"></div></div>
+        <div class="jubako__box"><h3>香り華やか<br>フルーティー</h3><p>やくもはここ</p><div class="img"><img src="img/type-fruity.jpg" alt="香り華やか・フルーティータイプの銘柄" loading="lazy"></div></div>
+        <div class="jubako__box"><h3>バランス<br>コク</h3><p>毎日の定番に</p><div class="img"><img src="img/type-balance.jpg" alt="バランス・コクタイプの銘柄" loading="lazy"></div></div>
+        <div class="jubako__box"><h3>しっかり<br>ビター</h3><p>深煎り好きに</p><div class="img"><img src="img/type-bitter.jpg" alt="しっかりビタータイプの銘柄" loading="lazy"></div></div>
+      </div>
+      <p class="jubako__cap">4つの味わいを、お重のように詰めました</p>
+    </div>
+    <p class="rank">発売時に楽天市場総合ランキング<br><b>リアルタイム1位</b>を獲得しました</p>
+
+    <div class="perk">
+      <div>
+        <p class="lb">2026年にちなんで</p>
+        <p class="big"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
+        <p class="lb">クーポン</p>
+      </div>
+      <div>
+        <p class="lb">さらに</p>
+        <p class="big bai"><small>ポイント</small><b>15</b><span>倍</span></p>
+      </div>
+    </div>
+    <div class="price">
+      <p class="was">通常 <s>2,600</s>円</p>
+      <p class="now"><span class="k">クーポン利用で</span><b>2,340<small>円</small></b></p>
+      <p class="note">送料無料・税込／260円OFFクーポン利用時</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--cp" data-coupon="osechi" href="#"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/dp-allstars30/" target="_blank" rel="noopener">オールスターズ30の商品ページへ</a>
+      <p class="btn-note">クーポンを獲得してからご購入ください</p>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>ご注意</h2>
+    <ul>
+      <li>日替わりスペシャルは各日0:00〜23:59の1日かぎりです。</li>
+      <li>クーポンはお一人様1回限り、先着順のため予定枚数に達し次第終了します。</li>
+      <li>クーポンは獲得してからご購入ください。購入後の適用はできません。</li>
+      <li>ポイント倍率は商品ページに表示の期間・条件に準じます。</li>
+      <li>価格は2026年12月21日時点の商品ページ表示をもとにしています。</li>
+      <li>画像はイメージです。パッケージは変更になる場合があります。</li>
+    </ul>
+  </section>
+
+  <footer class="ft">
+    <a href="https://www.rakuten.co.jp/sawaicoffee-tea/" target="_blank" rel="noopener"><img src="img/logo.png" alt="澤井珈琲" width="180" height="34"></a>
+    <p>澤井珈琲 Beans&amp;Leaf</p>
+  </footer>
+</div>
+
+<div class="bar" data-bar>
+  <p class="bar__txt"><span data-bar-lb>12/28(月)からスタート</span><b data-bar-name>やくもブレンド 26杯増量</b></p>
+  <a href="#d28" data-bar-link>見る</a>
+</div>
+
+<script>
+/* ===== 設定 ===== */
+// クーポンURL（発行されたら差し込む。空のときはボタンを「準備中」にする）
+const COUPON_URL = { d28: "", d29: "", d30: "", osechi: "" };
+
+const JST = "+09:00";
+const SPECIALS = [
+  { id: "d28", day: 28, dow: "月曜日", short: "12/28(月)", name: "やくもブレンド 26杯増量", start: "2026-12-28T00:00:00", end: "2026-12-29T00:00:00" },
+  { id: "d29", day: 29, dow: "火曜日", short: "12/29(火)", name: "特別な一杯 2,026円OFF", start: "2026-12-29T00:00:00", end: "2026-12-30T00:00:00" },
+  { id: "d30", day: 30, dow: "水曜日", short: "12/30(水)", name: "2027年福袋 ポイント15倍", start: "2026-12-30T00:00:00", end: "2026-12-31T00:00:00" }
+];
+const OSECHI = { id: "osechi", short: "1/2(土)まで", name: "珈琲のおせち 30種", start: "2026-12-27T00:00:00", end: "2027-01-03T00:00:00" };
+const NEW_YEAR = "2027-01-01T00:00:00";
+
+/* 確認用: ?now=2026-12-29T10:00 で日時を差し替え */
+const NOW_OFFSET = (() => {
+  const q = new URLSearchParams(location.search).get("now");
+  if (!q) return 0;
+  const t = new Date(q + (q.length <= 16 ? ":00" : "") + JST).getTime();
+  return isNaN(t) ? 0 : t - Date.now();
+})();
+const now = () => Date.now() + NOW_OFFSET;
+const t = (s) => new Date(s + JST).getTime();
+
+function stateOf(item, n) {
+  if (n < t(item.start)) return "before";
+  if (n >= t(item.end)) return "after";
+  return "now";
+}
+function hms(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+}
+const pad = (v) => String(v).padStart(2, "0");
+
+/* 今の主役（開催中 → 次に始まる → 全部終わったらおせち） */
+function currentPick(n) {
+  const live = SPECIALS.find((s) => stateOf(s, n) === "now");
+  if (live) return { item: live, mode: "now" };
+  const next = SPECIALS.find((s) => stateOf(s, n) === "before");
+  if (next) return { item: next, mode: "before" };
+  return { item: OSECHI, mode: stateOf(OSECHI, n) };
+}
+
+/* ===== 日めくり ===== */
+function setupCalendar() {
+  const n = now();
+  const pick = currentPick(n);
+  const main = pick.item.day ? pick.item : SPECIALS[2];
+  const idx = SPECIALS.indexOf(main);
+  document.querySelector("[data-cal-day]").textContent = main.day;
+  document.querySelector("[data-cal-dow]").textContent = main.dow;
+  document.querySelector("[data-cal-what]").textContent = pick.item.day ? main.name : "珈琲のおせちは1/2まで";
+  if (idx > 0) {
+    const prev = SPECIALS[idx - 1];
+    const peelDay = document.querySelector("[data-peel-day]");
+    peelDay.textContent = prev.day;
+    peelDay.classList.remove("is-holiday");
+    document.querySelector("[data-peel-dow]").textContent = prev.dow;
+    document.querySelector("[data-peel-what]").textContent = prev.name;
+  }
+}
+
+/* ===== 3状態の表示 ===== */
+function renderStates() {
+  const n = now();
+  SPECIALS.forEach((s) => {
+    const st = stateOf(s, n);
+    const el = document.querySelector(`[data-day="${s.id}"] [data-state]`);
+    if (st === "before") {
+      const r = hms(t(s.start) - n);
+      el.className = "state";
+      el.innerHTML = `${s.short} 0:00スタート<br>あと<span class="num">${r.d}</span>日<span class="num">${r.h}</span>時間<span class="num">${pad(r.m)}</span>分`;
+    } else if (st === "now") {
+      const r = hms(t(s.end) - n);
+      el.className = "state is-now";
+      el.innerHTML = `本日開催中　終了まで<span class="num">${r.h}</span>時間<span class="num">${pad(r.m)}</span>分<span class="num">${pad(r.s)}</span>秒`;
+    } else {
+      el.className = "state";
+      el.textContent = "この日のスペシャルは終了しました";
+    }
+    document.querySelectorAll(`[data-nav="${s.id}"]`).forEach((a) => {
+      a.classList.toggle("is-now", st === "now");
+      a.classList.toggle("is-done", st === "after");
+    });
+    updateCoupon(s, st);
+  });
+  const os = stateOf(OSECHI, n);
+  document.querySelectorAll('[data-nav="osechi"]').forEach((a) => {
+    a.classList.toggle("is-now", os === "now");
+    a.classList.toggle("is-done", os === "after");
+  });
+  updateCoupon(OSECHI, os);
+  renderToday(n);
+  render2027(n);
+}
+
+function updateCoupon(item, st) {
+  document.querySelectorAll(`[data-coupon="${item.id}"]`).forEach((btn) => {
+    const url = COUPON_URL[item.id];
+    const label = btn.querySelector("[data-cp-lb]") || (() => {
+      // 既存テキストノードを span に包んで差し替えやすくする
+      const last = [...btn.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
+      const sp = document.createElement("span");
+      sp.dataset.cpLb = "";
+      sp.textContent = last ? last.textContent : "クーポンを獲得";
+      if (last) btn.replaceChild(sp, last); else btn.appendChild(sp);
+      return sp;
+    })();
+    const ok = st === "now" && url;
+    btn.classList.toggle("is-off", !ok);
+    btn.href = ok ? url : "#";
+    if (ok) { btn.target = "_blank"; btn.rel = "noopener"; } else { btn.removeAttribute("target"); }
+    label.textContent = st === "before" ? (item.day ? `${item.short.replace(/\(.\)/, "")} 0:00から獲得` : "12/27から獲得")
+      : st === "after" ? "配布は終了しました"
+      : url ? "クーポンを獲得" : "クーポン準備中";
+  });
+}
+
+function renderToday(n) {
+  const pick = currentPick(n);
+  const lb = pick.mode === "now" ? (pick.item.day ? `本日 ${pick.item.short}の主役` : "1/2(土)まで開催中")
+    : pick.mode === "before" ? `${pick.item.short} 0:00スタート` : "サワイの日は終了しました";
+  document.querySelectorAll("[data-today-lb],[data-bar-lb]").forEach((e) => e.textContent = lb);
+  document.querySelectorAll("[data-today-name],[data-bar-name]").forEach((e) => e.textContent = pick.item.name);
+  document.querySelectorAll("[data-today-link],[data-bar-link]").forEach((e) => e.setAttribute("href", "#" + pick.item.id));
+}
+
+function render2027(n) {
+  const left = t(NEW_YEAR) - n;
+  document.querySelectorAll("[data-cd2027]").forEach((el) => {
+    if (left <= 0) { el.textContent = "あけましておめでとうございます"; return; }
+    const r = hms(left);
+    el.innerHTML = `<b>${r.d}</b>日<b>${r.h}</b>時間<b>${pad(r.m)}</b>分<b>${pad(r.s)}</b>秒`;
+  });
+}
+
+/* ===== 76袋のドット ===== */
+function setupDots() {
+  const box = document.querySelector("[data-dots]");
+  const grid = box.querySelector(".dots__grid");
+  for (let i = 0; i < 76; i++) {
+    const d = document.createElement("i");
+    if (i >= 50) { d.className = "add"; d.style.animationDelay = (i - 50) * 0.04 + "s"; }
+    grid.appendChild(d);
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { box.classList.add("is-on"); io.disconnect(); }
+  }), { threshold: .5 });
+  io.observe(box);
+}
+
+/* ===== SP下部バー（FVを過ぎたら出す） ===== */
+function setupBar() {
+  const bar = document.querySelector("[data-bar]");
+  const fv = document.querySelector(".fv");
+  new IntersectionObserver(([e]) => bar.classList.toggle("is-show", !e.isIntersecting)).observe(fv);
+}
+
+setupCalendar();
+setupDots();
+setupBar();
+renderStates();
+setInterval(renderStates, 1000);
+</script>
+</body>
+</html>
