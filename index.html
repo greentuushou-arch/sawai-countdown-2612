@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 .fv h1{margin-top:12px;font-weight:700;line-height:1.2;letter-spacing:.02em}
 .fv h1 .e1{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(76px,24vw,132px);line-height:1;color:#fff;letter-spacing:.02em;white-space:nowrap}
 .fv h1 .e2{display:block;font-family:"Jost",sans-serif;font-weight:600;font-size:clamp(24px,7.4vw,46px);line-height:1.1;color:var(--gold);letter-spacing:.04em;white-space:nowrap;margin-top:6px}
-.fv h1 .a{display:block;font-size:clamp(17px,4.9vw,28px);white-space:nowrap;margin-top:12px}
+.fv h1 .a{display:block;font-size:clamp(15px,4.6vw,28px);white-space:nowrap;margin-top:12px}
 
 .fv__lead{margin-top:10px;font-size:17px;font-weight:500}
 
@@ -85,12 +85,12 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .c321{margin-top:22px}
 .c321__head{font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--gold)}
 .c321__row{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.c321__row a{display:flex;flex-direction:column;align-items:center;padding:12px 4px 14px;border:1px solid rgba(232,195,114,.6);border-radius:6px;transition:background .2s}
+.c321__row a{display:flex;flex-direction:column;align-items:center;padding:12px 2px 14px;border:1px solid rgba(232,195,114,.6);border-radius:6px;transition:background .2s}
 .c321__row a:hover{background:rgba(255,255,255,.06)}
 .c321 .n{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(64px,19vw,96px);line-height:.95;color:var(--gold)}
 .c321 .d{margin-top:4px;font-size:15px;font-weight:700}
 .c321 .d .num{font-size:19px}
-.c321 .t{margin-top:4px;font-size:14px;font-weight:500;line-height:1.45;color:#e9dccb}
+.c321 .t{margin-top:4px;font-size:14px;font-weight:500;line-height:1.45;white-space:nowrap;font-feature-settings:"palt";letter-spacing:-.02em;color:#e9dccb}
 .c321 .st{margin-top:8px;font-size:14px;font-weight:700;min-height:1.5em}
 .c321__row a.is-now{background:var(--red);border-color:var(--red)}
 .c321__row a.is-now .n{color:#fff;animation:beat 1.2s ease-in-out infinite}
@@ -109,7 +109,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .intro__n{position:relative;font-family:"Jost",sans-serif;font-weight:500;font-size:min(56vw,320px);line-height:1;color:var(--gold)}
 .intro__n.pop{animation:ipop .7s cubic-bezier(.2,.8,.3,1)}
 @keyframes ipop{0%{transform:scale(2.2);opacity:0}35%{opacity:1}100%{transform:scale(1);opacity:1}}
-.intro__d{position:relative;margin-top:6px;font-size:18px;font-weight:700;min-height:1.6em}
+.intro__d{position:relative;margin-top:6px;font-size:min(18px,4.4vw);font-weight:700;min-height:1.6em}
 .intro__ny{position:relative;display:none}
 .intro__ny .sale{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:600;font-size:min(11vw,96px);letter-spacing:.06em;color:var(--gold);line-height:1.05}
 .intro.is-ny .intro__n,.intro.is-ny .intro__d{display:none}
@@ -288,8 +288,8 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 <nav class="rail rail--l" aria-label="ページ内メニュー">
   <h3>日替わりスペシャル</h3>
   <a href="#d28" data-nav="d28"><span class="num">12/28</span>ありがとう2026年<br>やくもブレンド増量</a>
-  <a href="#d29" data-nav="d29"><span class="num">12/29</span>締めくくりの特別な一杯</a>
-  <a href="#d30" data-nav="d30"><span class="num">12/30</span>2027年福袋</a>
+  <a href="#d29" data-nav="d29"><span class="num">12/29</span>スペシャリティー<br>60袋</a>
+  <a href="#d30" data-nav="d30"><span class="num">12/30</span>初売り福袋16杯</a>
   <a href="#osechi" data-nav="osechi"><span class="num">〜1/2</span>年末年始ずっと<br>珈琲のおせち</a>
 </nav>
 
@@ -301,7 +301,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
   </div>
   <a class="today" href="#d28" data-today-link>
     <small data-today-lb>12/28(月)スタート</small>
-    <b data-today-name>やくもブレンド 26杯増量</b>
+    <b data-today-name style="text-wrap:balance;word-break:auto-phrase">やくもブレンド 26杯増量</b>
     <span>くわしく見る</span>
   </a>
 </aside>
@@ -332,9 +332,9 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <nav class="c321" aria-label="日替わりスペシャル">
       <p class="c321__head">カウントダウン 日替わりスペシャル</p>
       <div class="c321__row">
-        <a href="#d28" data-nav="d28"><span class="n">3</span><span class="d"><span class="num">12/28</span>(月)</span><span class="t">やくも<br>26杯増量</span><span class="st" data-st="d28"></span></a>
-        <a href="#d29" data-nav="d29"><span class="n">2</span><span class="d"><span class="num">12/29</span>(火)</span><span class="t">特別な一杯<br>2,026円OFF</span><span class="st" data-st="d29"></span></a>
-        <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">2027年福袋<br>ポイント15倍</span><span class="st" data-st="d30"></span></a>
+        <a href="#d28" data-nav="d28"><span class="n">3</span><span class="d"><span class="num">12/28</span>(月)</span><span class="t">やくも<br>50袋<br>26杯増量</span><span class="st" data-st="d28"></span></a>
+        <a href="#d29" data-nav="d29"><span class="n">2</span><span class="d"><span class="num">12/29</span>(火)</span><span class="t">スペシャリティー<br>60袋<br>2,026円OFF</span><span class="st" data-st="d29"></span></a>
+        <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">初売り福袋<br>16杯<br>ポイント15倍</span><span class="st" data-st="d30"></span></a>
       </div>
       <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">COUNTDOWN TO 2027</span><span class="ja">新年の朝は 珈琲のおせちで（1/2まで）</span></a>
     </nav>
@@ -393,7 +393,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <p class="state" data-state></p>
     <p class="day__pre">一年頑張った自分へのご褒美に</p>
     <h2>2026年の締めくくりを<br>特別な一杯で</h2>
-    <p class="day__sub">ブルーマウンテンNo.1ブレンドを含む<br>贅沢な3種を60袋たっぷりと</p>
+    <p class="day__sub">ブルーマウンテンNo.1ブレンドを含む<br>スペシャリティー3種を60袋で</p>
     <div class="day__photo is-tall"><img src="img/special.jpg" alt="ブルーマウンテンNo.1ブレンドなど3種のドリップバッグとコーヒー" width="660" height="1010" loading="lazy"></div>
 
     <div class="perk">
@@ -417,7 +417,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     </div>
     <div class="btns">
       <a class="btn btn--cp" data-coupon="d29" href="#"><span class="off"><b>2,026</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
-      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/saledripbag2/" target="_blank" rel="noopener">3種60袋の商品ページへ</a>
+      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/saledripbag2/" target="_blank" rel="noopener">スペシャリティー60袋の商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
     <p class="review"><span class="stars">★★★★★</span> <span class="num">4.80</span> レビュー<span class="num">3,590</span>件</p>
@@ -429,8 +429,8 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <p class="state" data-state></p>
     <p class="day__pre">2026年、最後の一杯。<br>2027年、最初の一杯。</p>
     <h2>2027年も<br>サワイで行こう</h2>
-    <p class="day__sub">ブルーマウンテンNo.1ブレンドと<br>縁起のよい紅白のブレンドを詰めた福袋</p>
-    <div class="day__photo"><img src="img/fukubukuro.jpg" alt="2027年福袋に入る4種のドリップバッグ" width="900" height="270" loading="lazy"></div>
+    <p class="day__sub">ブルーマウンテンNo.1ブレンドと<br>紅白のブレンドなど4種の初売り福袋16杯</p>
+    <div class="day__photo"><img src="img/fukubukuro.jpg" alt="初売り福袋に入る4種のドリップバッグ" width="900" height="270" loading="lazy"></div>
 
     <div class="perk">
       <div>
@@ -458,7 +458,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     </div>
     <div class="btns">
       <a class="btn btn--cp" data-coupon="d30" href="#"><span class="off"><b>381</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
-      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/newyear16p/" target="_blank" rel="noopener">2027年福袋の商品ページへ</a>
+      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/newyear16p/" target="_blank" rel="noopener">初売り福袋16杯の商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
   </section>
@@ -539,8 +539,8 @@ const COUPON_URL = { d28: "", d29: "", d30: "", osechi: "" };
 const JST = "+09:00";
 const SPECIALS = [
   { id: "d28", day: 28, dow: "月曜日", short: "12/28(月)", name: "やくもブレンド 26杯増量", start: "2026-12-28T00:00:00", end: "2026-12-29T00:00:00" },
-  { id: "d29", day: 29, dow: "火曜日", short: "12/29(火)", name: "特別な一杯 2,026円OFF", start: "2026-12-29T00:00:00", end: "2026-12-30T00:00:00" },
-  { id: "d30", day: 30, dow: "水曜日", short: "12/30(水)", name: "2027年福袋 ポイント15倍", start: "2026-12-30T00:00:00", end: "2026-12-31T00:00:00" }
+  { id: "d29", day: 29, dow: "火曜日", short: "12/29(火)", name: "スペシャリティー60袋 2,026円OFF", start: "2026-12-29T00:00:00", end: "2026-12-30T00:00:00" },
+  { id: "d30", day: 30, dow: "水曜日", short: "12/30(水)", name: "初売り福袋16杯 ポイント15倍", start: "2026-12-30T00:00:00", end: "2026-12-31T00:00:00" }
 ];
 const OSECHI = { id: "osechi", short: "1/2(土)まで", name: "珈琲のおせち 30種", start: "2026-12-27T00:00:00", end: "2027-01-03T00:00:00" };
 const NEW_YEAR = "2027-01-01T00:00:00";
@@ -691,7 +691,7 @@ function playIntro(mode, leftMs) {
     timers.push(setTimeout(finale, Math.max(0, leftMs)));
     timers.push(setTimeout(() => close(), Math.max(0, leftMs) + 8000));
   } else {
-    [["3", "12/28 やくもブレンド 26杯増量"], ["2", "12/29 特別な一杯 2,026円OFF"], ["1", "12/30 2027年福袋 ポイント15倍"]]
+    [["3", "12/28 やくもブレンド 26杯増量"], ["2", "12/29 スペシャリティー60袋 2,026円OFF"], ["1", "12/30 初売り福袋16杯 ポイント15倍"]]
       .forEach(([n, d], i) => timers.push(setTimeout(() => show(n, d), i * 850)));
     timers.push(setTimeout(finale, 3 * 850));
     timers.push(setTimeout(() => close(), 3 * 850 + 3000));
