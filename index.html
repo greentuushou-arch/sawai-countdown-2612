@@ -119,7 +119,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 /* 金箔のような金文字 */
 .fv h1 .e1,.fv h1 .e2,.fv h1 .a,.flip span,.c321 .n,.ny-msg .y,.intro__n,.intro__ny .sale,.intro__ny .en,.intro__ny .y,.rail--r .box .cd b{
   background:linear-gradient(180deg,#fff6cf 8%,#f3d27a 34%,#c08a2b 52%,#ffe9a3 64%,#d9a441 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fv h1 .a,.fv__lead,.clock,.c321 .d,.c321 .t,.c321 .st,.ny-msg .ja,.ny-msg .sub,.intro__d,.intro__ny .ja{color:#f6dfa4}
+.fv h1 .a,.fv__lead,.clock,.c321 .d,.c321 .t,.c321 .st,.ny-msg .ja,.ny-msg .sub,.intro__ny .ja{color:#f6dfa4}
 .fv h1 .a{background:none}
 .c321__row a.is-now{background:linear-gradient(180deg,#d31a21,#8f0d12);border-color:#ffe9a3}
 .c321__row a.is-now .n{background:linear-gradient(180deg,#fffbe6 10%,#ffe08a 55%,#fff3c4 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -133,10 +133,9 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .intro__n{position:relative;font-family:"Jost",sans-serif;font-weight:500;font-size:min(56vw,320px);line-height:1}
 .intro__n.pop{animation:ipop .7s cubic-bezier(.2,.8,.3,1)}
 @keyframes ipop{0%{transform:scale(2.2);opacity:0}35%{opacity:1}100%{transform:scale(1);opacity:1}}
-.intro__d{position:relative;margin-top:6px;font-size:min(18px,4.4vw);font-weight:700;min-height:1.6em}
 .intro__ny{position:relative;display:none}
 .intro__ny .sale{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:600;font-size:min(9vw,96px);letter-spacing:.06em;line-height:1.05}
-.intro.is-ny .intro__n,.intro.is-ny .intro__d{display:none}
+.intro.is-ny .intro__n{display:none}
 .intro.is-ny .intro__ny{display:block;animation:ipop .9s cubic-bezier(.2,.8,.3,1)}
 .intro__ny .en{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:500;font-size:min(9.6vw,96px);letter-spacing:.06em;line-height:1.05}
 .intro__ny .y{font-family:"Jost",sans-serif;font-weight:500;font-size:min(26vw,220px);line-height:1}
@@ -681,7 +680,7 @@ function playIntro(mode, leftMs) {
   const isNY = mode === "newyear";
   const box = document.createElement("div");
   box.className = "intro";
-  box.innerHTML = '<canvas></canvas><p class="intro__n"></p><p class="intro__d"></p>' +
+  box.innerHTML = '<canvas></canvas><p class="intro__n"></p>' +
     (isNY
       ? '<div class="intro__ny"><p class="en">HAPPY NEW YEAR</p><p class="y">2027</p><p class="ja">今年もサワイで行こう</p></div>'
       : '<div class="intro__ny"><p class="sale">COUNTDOWN SALE</p><p class="ja">年末カウントダウン 日替わりスペシャル</p></div>') +
@@ -689,7 +688,6 @@ function playIntro(mode, leftMs) {
   document.body.appendChild(box);
   const fw = createFireworks(box.querySelector("canvas"), { rate: 260, band: .5 });
   const num = box.querySelector(".intro__n");
-  const day = box.querySelector(".intro__d");
   const timers = [];
   const close = (now) => {
     timers.forEach(clearTimeout);
@@ -700,8 +698,8 @@ function playIntro(mode, leftMs) {
   };
   closeIntro = close;
   box.querySelector(".intro__skip").addEventListener("click", () => close());
-  const show = (n, d) => {
-    num.textContent = n; day.textContent = d;
+  const show = (n) => {
+    num.textContent = n;
     num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
   };
   const finale = () => { box.classList.add("is-ny"); fw.start(); fw.finale(isNY ? 14 : 8); };
@@ -709,13 +707,13 @@ function playIntro(mode, leftMs) {
     // 実際の残り秒に合わせて 3・2・1
     [3, 2, 1].forEach((k) => {
       const at = leftMs - k * 1000;
-      if (at > -1000) timers.push(setTimeout(() => show(String(k), "2026年、最後の一杯に"), Math.max(0, at)));
+      if (at > -1000) timers.push(setTimeout(() => show(String(k)), Math.max(0, at)));
     });
     timers.push(setTimeout(finale, Math.max(0, leftMs)));
     timers.push(setTimeout(() => close(), Math.max(0, leftMs) + 8000));
   } else {
-    [["3", "12/28 やくもブレンド 26杯増量"], ["2", "12/29 スペシャリティー60袋 2,026円OFF"], ["1", "12/30 初売り福袋16杯 ポイント15倍"]]
-      .forEach(([n, d], i) => timers.push(setTimeout(() => show(n, d), i * 850)));
+    ["3", "2", "1"]
+      .forEach((n, i) => timers.push(setTimeout(() => show(n), i * 850)));
     timers.push(setTimeout(finale, 3 * 850));
     timers.push(setTimeout(() => close(), 3 * 850 + 3000));
   }
