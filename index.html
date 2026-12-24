@@ -17,7 +17,7 @@
   --ink:#2b1b14;        /* 珈琲色 */
   --ink-2:#5a463b;
   --line:#dccbb3;
-  --night:#1c120d;      /* 夜空(珈琲色) */
+  --night:#000;         /* カウントダウンの黒 */
   --gold:#e8c372;       /* 花火の金 */
   --col:680px;
 }
@@ -63,9 +63,9 @@ a{color:inherit;text-decoration:none}
 .fv__lead{margin-top:10px;font-size:17px;font-weight:500}
 
 /* ドリップの写真（上下は珈琲色の地になじませる） */
-.fv .fv__cup{position:relative;z-index:-1;height:var(--cup-h);--cup-h:190px;--ph:430px;--up:84px}
-.fv__cup img{position:absolute;left:50%;top:calc(var(--up)*-1);height:var(--ph);width:auto;max-width:none;transform:translateX(-48.5%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%)}
-@media(min-width:700px){.fv .fv__cup{--cup-h:282px;--ph:640px;--up:122px}}
+.fv .fv__cup{position:relative;z-index:-1;height:var(--cup-h);--cup-h:190px;--ph:430px;--up:84px;--mx:205px}
+.fv__cup img{position:absolute;left:50%;top:calc(var(--up)*-1);height:var(--ph);width:auto;max-width:none;transform:translateX(-48.5%);mask-image:linear-gradient(90deg,transparent calc(50% - var(--mx)),#000 calc(50% - var(--mx)*.62),#000 calc(50% + var(--mx)*.62),transparent calc(50% + var(--mx))),linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%);mask-composite:intersect}
+@media(min-width:700px){.fv .fv__cup{--cup-h:282px;--ph:640px;--up:122px;--mx:335px}}
 body.is-ny .fv .fv__cup{margin-top:34px;margin-bottom:0}
 
 /* 豆太となかまたち */
@@ -82,7 +82,7 @@ body.is-ny .fv .fv__cup{margin-top:34px;margin-bottom:0}
 .clock__lb .num{font-size:22px;color:var(--gold)}
 .clock__row{margin-top:10px;display:flex;justify-content:center;gap:8px}
 .clock__u{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:500}
-.flip{position:relative;width:clamp(68px,19vw,104px);height:clamp(76px,21vw,112px);background:#2e1f17;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(46px,13vw,72px);line-height:1;color:var(--gold);overflow:hidden}
+.flip{position:relative;width:clamp(68px,19vw,104px);height:clamp(76px,21vw,112px);background:linear-gradient(180deg,#1d1d1d,#0c0c0c);border:1px solid rgba(232,195,114,.55);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(46px,13vw,72px);line-height:1;color:var(--gold);overflow:hidden}
 .flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--night)}
 .flip.tick span{animation:flip .45s cubic-bezier(.3,.7,.4,1)}
 @keyframes flip{0%{transform:translateY(-55%) scaleY(.4);opacity:0}100%{transform:none;opacity:1}}
@@ -116,21 +116,31 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .c321__goal .ja{display:block;font-size:15px;font-weight:700;margin-top:2px}
 .replay{margin-top:12px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);font:500 15px "Noto Sans JP",sans-serif;padding:2px 0;cursor:pointer}
 
+/* 金箔のような金文字 */
+.fv h1 .e1,.fv h1 .e2,.fv h1 .a,.flip span,.c321 .n,.ny-msg .y,.intro__n,.intro__ny .sale,.intro__ny .en,.intro__ny .y,.rail--r .box .cd b{
+  background:linear-gradient(180deg,#fff6cf 8%,#f3d27a 34%,#c08a2b 52%,#ffe9a3 64%,#d9a441 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fv h1 .a,.fv__lead,.clock,.c321 .d,.c321 .t,.c321 .st,.ny-msg .ja,.ny-msg .sub,.intro__d,.intro__ny .ja{color:#f6dfa4}
+.fv h1 .a{background:none}
+.c321__row a.is-now{background:linear-gradient(180deg,#d31a21,#8f0d12);border-color:#ffe9a3}
+.c321__row a.is-now .n{background:linear-gradient(180deg,#fffbe6 10%,#ffe08a 55%,#fff3c4 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c321__row a.is-now .d,.c321__row a.is-now .t,.c321__row a.is-now .st{color:#fff3c9}
+.c321__goal{background:linear-gradient(100deg,#a8741f,#f3d27a 28%,#fff6cf 48%,#e2b354 70%,#a8741f)}
+
 /* オープニング（3→2→1→COUNTDOWN SALE ／ 年明けの3秒だけ HAPPY NEW YEAR） */
 .intro{position:fixed;inset:0;z-index:100;background:var(--night);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--cream);text-align:center;transition:opacity .6s}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%}
 .intro.is-out{opacity:0;pointer-events:none}
-.intro__n{position:relative;font-family:"Jost",sans-serif;font-weight:500;font-size:min(56vw,320px);line-height:1;color:var(--gold)}
+.intro__n{position:relative;font-family:"Jost",sans-serif;font-weight:500;font-size:min(56vw,320px);line-height:1}
 .intro__n.pop{animation:ipop .7s cubic-bezier(.2,.8,.3,1)}
 @keyframes ipop{0%{transform:scale(2.2);opacity:0}35%{opacity:1}100%{transform:scale(1);opacity:1}}
 .intro__d{position:relative;margin-top:6px;font-size:min(18px,4.4vw);font-weight:700;min-height:1.6em}
 .intro__ny{position:relative;display:none}
-.intro__ny .sale{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:600;font-size:min(11vw,96px);letter-spacing:.06em;color:var(--gold);line-height:1.05}
+.intro__ny .sale{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:600;font-size:min(9vw,96px);letter-spacing:.06em;line-height:1.05}
 .intro.is-ny .intro__n,.intro.is-ny .intro__d{display:none}
 .intro.is-ny .intro__ny{display:block;animation:ipop .9s cubic-bezier(.2,.8,.3,1)}
-.intro__ny .en{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:500;font-size:min(9.6vw,96px);letter-spacing:.06em;color:var(--gold);line-height:1.05}
-.intro__ny .y{font-family:"Jost",sans-serif;font-weight:500;font-size:min(26vw,220px);line-height:1;color:#fff}
-.intro__ny .ja{margin-top:10px;font-size:20px;font-weight:700}
+.intro__ny .en{white-space:nowrap;font-family:"Jost",sans-serif;font-weight:500;font-size:min(9.6vw,96px);letter-spacing:.06em;line-height:1.05}
+.intro__ny .y{font-family:"Jost",sans-serif;font-weight:500;font-size:min(26vw,220px);line-height:1}
+.intro__ny .ja{margin-top:10px;font-size:min(20px,4.9vw);white-space:nowrap;font-weight:700}
 .intro__skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(247,238,223,.5);color:var(--cream);font:500 14px "Noto Sans JP",sans-serif;padding:6px 18px;border-radius:20px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 
@@ -300,7 +310,6 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
   .rail--l a.is-done{opacity:.5}
   .rail--l a:hover{background:rgba(255,255,255,.1)}
   .rail--r .box{background:var(--night);color:var(--cream);padding:18px 14px;border-radius:4px}
-  .rail--r .box .cd b{color:var(--gold)}
   .rail--r .box p{font-size:15px;font-weight:500}
   .rail--r .box .cd{font-size:15px;margin-top:4px;white-space:nowrap}
   .rail--r .box .cd b{font-family:"Jost";font-weight:500;font-size:30px;margin:0 1px 0 3px}
