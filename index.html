@@ -190,7 +190,9 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .btn--cp .off{font-size:36px}
 .btn--item{border:1px solid var(--ink);background:var(--paper);min-height:50px;font-size:17px}
 .btn--item:hover{background:#fff}
-.btn.is-off{background:#bdb2a5;pointer-events:none}
+.btn.is-off{pointer-events:none}
+.btn.is-ended{background:#7a6d61}
+@media(min-width:700px){.btn{max-width:500px}.btn--cp{min-height:72px;font-size:22px}.btn--cp .off{font-size:46px}}
 .btn-note{font-size:14px;color:var(--ink-2)}
 
 /* レビュー */
@@ -750,6 +752,7 @@ function updateCoupon(item, st) {
     })();
     const ok = st === "now" && url;
     btn.classList.toggle("is-off", !ok);
+    btn.classList.toggle("is-ended", st === "after");
     btn.href = ok ? url : "#";
     if (ok) { btn.target = "_blank"; btn.rel = "noopener"; } else { btn.removeAttribute("target"); }
     label.textContent = st === "before" ? (item.day ? `${item.short.replace(/\(.\)/, "")} 0:00から獲得` : "12/27から獲得")
