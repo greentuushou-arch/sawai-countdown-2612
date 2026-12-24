@@ -66,24 +66,18 @@ a{color:inherit;text-decoration:none}
 .fv .fv__cup{position:relative;z-index:-1;height:var(--cup-h);--cup-h:190px;--ph:430px;--up:84px}
 .fv__cup img{position:absolute;left:50%;top:calc(var(--up)*-1);height:var(--ph);width:auto;max-width:none;transform:translateX(-48.5%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%)}
 @media(min-width:700px){.fv .fv__cup{--cup-h:282px;--ph:640px;--up:122px}}
-body.is-ny .fv .fv__cup{margin-top:34px;margin-bottom:44px}
+body.is-ny .fv .fv__cup{margin-top:34px;margin-bottom:0}
 
 /* 豆太となかまたち */
 .ch{position:absolute;height:auto;pointer-events:none}
-.clock__row{position:relative}
-.clock__row .ch{bottom:100%;margin-bottom:-3px}
-.clock .ch--l{left:6px;width:60px}
-.clock .ch--r{right:8px;width:52px}
 .day__photo.is-tall{position:relative}
 .day__photo .ch{right:-26px;bottom:-4px;width:84px;border-radius:0}
 .day h2.has-ch{position:relative}
 .day h2 .ch{right:0;bottom:-6px;width:58px}
-.ny-crew{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:6px}
-.ny-crew img{width:84px}
-@media(min-width:700px){.clock .ch--l{left:94px;width:88px}.clock .ch--r{right:98px;width:76px}.day h2 .ch{right:92px;width:84px}.day__photo .ch{right:-60px;width:120px}}
+@media(min-width:700px){.day h2 .ch{right:92px;width:84px}.day__photo .ch{right:-60px;width:120px}}
 
 /* パタパタ時計 */
-.clock{margin-top:22px}
+.clock{margin-top:14px}
 .clock__lb{font-size:16px;font-weight:500;letter-spacing:.1em}
 .clock__lb .num{font-size:22px;color:var(--gold)}
 .clock__row{margin-top:10px;display:flex;justify-content:center;gap:8px}
@@ -226,25 +220,33 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .review .num{font-size:24px;color:var(--red);margin:0 2px}
 .stars{color:var(--red);letter-spacing:2px;font-size:18px}
 
-/* ---------- 珈琲のおせち ---------- */
-.osechi{padding:34px 20px 38px;text-align:center;background:var(--night);overflow:hidden;color:var(--cream);position:relative}
-.osechi::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--gold) 24px 48px)}
+/* ---------- オールスターズ30 ---------- */
+.osechi{padding:34px 20px 38px;text-align:center;background:var(--red);overflow:hidden;color:#fff;position:relative}
+.osechi::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,#fff 0 24px,var(--gold) 24px 48px)}
 .osechi canvas.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .osechi>*:not(canvas){position:relative;z-index:1}
-.hny-band{margin-bottom:14px;line-height:1}
-.hny-band .en{display:block;font-size:clamp(18px,5vw,22px);font-weight:700;letter-spacing:.08em;color:var(--gold)}
-.hny-band .y{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(84px,26vw,150px);color:#fff;margin-top:4px}
 .osechi .term{display:inline-block;border:1px solid var(--cream);padding:6px 16px;font-size:16px;font-weight:500}
 .osechi .term .num{font-size:22px}
-.osechi .pre{margin-top:10px;font-size:17px;font-weight:500;letter-spacing:.1em}
-.osechi h2{margin-top:6px;font-size:clamp(30px,8vw,42px);font-weight:700;line-height:1.35}
-.osechi h2 em{font-style:normal;color:var(--gold)}
-.osechi .sub{margin-top:6px;font-size:17px}
-.osechi .photo{margin:14px auto 0;max-width:460px}
-.osechi .photo img{border-radius:4px}
+.toshi{margin-top:14px;font-size:clamp(30px,8.6vw,54px);font-weight:700;line-height:1.2;white-space:nowrap}
+.toshi span{display:inline-flex;align-items:center;gap:.32em}
+.toshi span::before,.toshi span::after{content:"";width:3px;height:.95em;border-radius:2px;background:#fff;transform:rotate(-24deg)}
+.toshi span::after{transform:rotate(24deg)}
+.osechi h2{margin:10px auto 0;max-width:560px}
+.osechi h2 img{width:100%}
+/* 30種のドリップバッグが流れる */
+.packs{display:block;margin:18px -20px 0;position:relative}
+.packs__row{display:block;overflow:hidden;--pw:92px}
+.packs__row+.packs__row{margin-top:10px}
+.packs__t{display:flex;width:max-content;animation:packs 48s linear infinite}
+.packs__row--r .packs__t{animation-direction:reverse}
+.packs__t img{flex:none;width:var(--pw);height:auto;margin-right:10px}
+.packs__cup{position:absolute;right:-46px;top:50%;width:190px;height:auto;transform:translateY(-50%);z-index:1}
+@keyframes packs{to{transform:translateX(-50%)}}
+@media(min-width:700px){.packs__row{--pw:128px}.packs__cup{width:300px;right:-70px}}
+@media(prefers-reduced-motion:reduce){.packs__t{animation:none}}
 .osechi .body{margin-top:10px;font-size:16px}
 /* 重箱 */
-.jubako{margin:16px auto 0;max-width:560px;background:var(--red);padding:10px;border-radius:6px}
+.jubako{margin:16px auto 0;max-width:560px}
 .jubako__in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .jubako__box{background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 8px 10px;display:flex;flex-direction:column}
 .jubako__box h3{font-size:16px;font-weight:700;line-height:1.4}
@@ -253,15 +255,18 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .jubako__box img{width:100%;height:auto}
 .jubako__cap{color:#fff;font-size:15px;font-weight:500;padding-top:8px}
 .rank{margin-top:10px;font-size:16px;font-weight:500}
-.rank b{color:var(--gold);font-weight:700}
-.osechi .perk{border-color:var(--cream)}
+.rank b{color:#ffe544;font-weight:700}
+.osechi .perk{border-color:#fff}
 .osechi .perk>div+div{border-color:rgba(247,238,223,.3)}
 .osechi .perk .big,.osechi .perk .plus .num,.osechi .price .now b{color:#fff}
-.osechi .price .was,.osechi .price .note{color:#d8c9b6}
+.osechi .perk .big b{color:#ffe544}
+.osechi .price .was,.osechi .price .note{color:#fff}
 .osechi .price .now .k{background:var(--cream);color:var(--red)}
 .osechi .btn--item{background:transparent;color:var(--cream);border-color:var(--cream)}
 .osechi .btn--item:hover{background:rgba(255,255,255,.08)}
-.osechi .btn-note{color:#d8c9b6}
+.osechi .btn-note{color:#fff}
+.osechi .btn--cp:not(.is-ended){background:#ffe544;color:var(--red-dk)}
+.osechi .btn--cp:not(.is-ended):hover{background:#ffdc14}
 
 /* ---------- 注意書き・フッター ---------- */
 .notes{padding:26px 20px 22px;font-size:14px;color:var(--ink-2);line-height:1.8}
@@ -318,7 +323,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
   <a href="#d28" data-nav="d28"><span class="num">12/28</span>ありがとう2026年<br>やくもブレンド増量</a>
   <a href="#d29" data-nav="d29"><span class="num">12/29</span>スペシャリティー<br>60袋</a>
   <a href="#d30" data-nav="d30"><span class="num">12/30</span>初売り福袋16杯</a>
-  <a href="#osechi" data-nav="osechi"><span class="num">〜1/2</span>年末年始ずっと<br>珈琲のおせち</a>
+  <a href="#osechi" data-nav="osechi"><span class="num">〜1/2</span>年越しスペシャル<br>オールスターズ30</a>
 </nav>
 
 <!-- PC右：カウントダウン -->
@@ -351,8 +356,6 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <div class="clock" data-clock>
       <p class="clock__lb"><span class="num">2027</span>年まで あと</p>
       <div class="clock__row">
-        <img class="ch ch--l" src="img/chara/mameta.png" alt="澤井珈琲のキャラクター 豆太" width="183" height="204">
-        <img class="ch ch--r" src="img/chara/mameko.png" alt="豆子" width="157" height="206">
         <div class="clock__u"><div class="flip" data-flip="d"><span>00</span></div>日</div>
         <div class="clock__u"><div class="flip" data-flip="h"><span>00</span></div>時間</div>
         <div class="clock__u"><div class="flip" data-flip="m"><span>00</span></div>分</div>
@@ -367,15 +370,14 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
         <a href="#d29" data-nav="d29"><span class="n">2</span><span class="d"><span class="num">12/29</span>(火)</span><span class="t">スペシャリティー<br>60袋<br>2,026円OFF</span><span class="st" data-st="d29"></span></a>
         <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">初売り福袋<br>16杯<br>ポイント15倍</span><span class="st" data-st="d30"></span></a>
       </div>
-      <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">COUNTDOWN TO 2027</span><span class="ja">新年の朝は 珈琲のおせちで（1/2まで）</span></a>
+      <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">COUNTDOWN TO 2027</span><span class="ja">年越しスペシャル オールスターズ30</span></a>
     </nav>
     <button type="button" class="replay" data-replay>カウントダウンをもう一度見る</button>
     <div class="ny-msg">
-      <div class="ny-crew"><img src="img/chara/mameta.png" alt="豆太" width="183" height="204"><img src="img/chara/mameko.png" alt="豆子" width="157" height="206"></div>
       <p class="y">2027</p>
       <p class="ja">あけましておめでとうございます</p>
       <p class="sub">本年も澤井珈琲をよろしくお願いいたします</p>
-      <a href="#osechi">珈琲のおせちは1/2(土)まで</a>
+      <a href="#osechi">オールスターズ30は1/2(土)まで</a>
     </div>
   </section>
 
@@ -386,7 +388,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <p class="day__pre">一年間のご愛顧に感謝を込めて</p>
     <h2>ありがとう2026年</h2>
     <p class="day__sub">当店人気No.1銘柄 やくもブレンドを<br>いつもより26杯多くお届けします</p>
-    <div class="day__photo is-tall"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"><img class="ch" src="img/chara/mameda.png" alt="豆田" width="170" height="204" loading="lazy"></div>
+    <div class="day__photo is-tall"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"><img class="ch" src="img/chara/mameda.webp" alt="豆田" width="338" height="406" loading="lazy"></div>
 
     <div class="perk">
       <div>
@@ -448,7 +450,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <div class="day__date"><span class="cnt"><small>カウント</small><b>1</b></span><span class="dd">12/30</span><span class="w">水曜日<span>1日かぎり</span></span></div>
     <p class="state" data-state></p>
     <p class="day__pre">2026年、最後の一杯。<br>2027年、最初の一杯。</p>
-    <h2 class="has-ch">2027年も<br>サワイで行こう<img class="ch" src="img/chara/tencho.png" alt="店長" width="148" height="239" loading="lazy"></h2>
+    <h2 class="has-ch">2027年も<br>サワイで行こう<img class="ch" src="img/chara/tencho.webp" alt="店長" width="295" height="479" loading="lazy"></h2>
     <p class="day__sub">ブルーマウンテンNo.1ブレンドと<br>紅白のブレンドなど4種の初売り福袋16杯</p>
     <div class="day__photo"><img src="img/fukubukuro.jpg" alt="初売り福袋に入る4種のドリップバッグ" width="900" height="270" loading="lazy"></div>
 
@@ -478,15 +480,17 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     </div>
   </section>
 
-  <!-- ================= 珈琲のおせち ================= -->
+  <!-- ================= オールスターズ30 ================= -->
   <section class="osechi" id="osechi" data-day="osechi">
     <canvas class="fw" data-fw="osechi" aria-hidden="true"></canvas>
-    <p class="hny-band"><span class="en">新しい年も、澤井珈琲と</span><span class="y">2027</span></p>
     <p class="term">年末年始ずっと <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
-    <p class="pre">さよなら2026年</p>
-    <h2>新年の朝は<br><em>珈琲のおせち</em>で</h2>
-    <p class="sub">最高の一年を、最高の一杯から。</p>
-    <div class="photo"><img src="img/osechi.jpg" alt="赤いカップのコーヒーとドリップバッグ" width="720" height="576" loading="lazy"></div>
+    <p class="toshi"><span>年越しスペシャル!</span></p>
+    <h2><a href="https://www.rakuten.ne.jp/gold/sawaicoffee-tea/event/dripallstars30/" target="_blank" rel="noopener"><img src="img/allstars-logo.webp" alt="澤井珈琲オールスターズ30" width="1100" height="319" loading="lazy"></a></h2>
+    <a class="packs" href="https://www.rakuten.ne.jp/gold/sawaicoffee-tea/event/dripallstars30/" target="_blank" rel="noopener" aria-label="オールスターズ30に入っている30種類のドリップバッグを見る">
+      <span class="packs__row"><span class="packs__t"><img src="img/pk/pk-mild.webp" alt="" width="200" height="240"><img src="img/pk/pk-anniversary.webp" alt="" width="200" height="240"><img src="img/pk/pk-mellow.webp" alt="" width="200" height="240"><img src="img/pk/pk-hyoon.webp" alt="" width="200" height="240"><img src="img/pk/pk-yakumo.webp" alt="" width="200" height="240"><img src="img/pk/pk-kilimanjaro.webp" alt="" width="200" height="240"><img src="img/pk/pk-sol.webp" alt="" width="200" height="240"><img src="img/pk/pk-cassiopeia.webp" alt="" width="200" height="240"><img src="img/pk/pk-hoshiroman.webp" alt="" width="200" height="240"><img src="img/pk/pk-bitterclassic.webp" alt="" width="200" height="240"><img src="img/pk/pk-business.webp" alt="" width="200" height="240"><img src="img/pk/pk-rich.webp" alt="" width="200" height="240"><img src="img/pk/pk-koiaji.webp" alt="" width="200" height="240"><img src="img/pk/pk-richeuropean.webp" alt="" width="200" height="240"><img src="img/pk/pk-office.webp" alt="" width="200" height="240"></span></span>
+      <span class="packs__row packs__row--r"><span class="packs__t"><img src="img/pk/pk-light.webp" alt="" width="200" height="240"><img src="img/pk/pk-fortissimo.webp" alt="" width="200" height="240"><img src="img/pk/pk-harmony.webp" alt="" width="200" height="240"><img src="img/pk/pk-hello.webp" alt="" width="200" height="240"><img src="img/pk/pk-mocha.webp" alt="" width="200" height="240"><img src="img/pk/pk-premiumgold.webp" alt="" width="200" height="240"><img src="img/pk/pk-tellus.webp" alt="" width="200" height="240"><img src="img/pk/pk-southerncross.webp" alt="" width="200" height="240"><img src="img/pk/pk-yumeroman.webp" alt="" width="200" height="240"><img src="img/pk/pk-bittergold.webp" alt="" width="200" height="240"><img src="img/pk/pk-mameta.webp" alt="" width="200" height="240"><img src="img/pk/pk-bitter.webp" alt="" width="200" height="240"><img src="img/pk/pk-victory.webp" alt="" width="200" height="240"><img src="img/pk/pk-house.webp" alt="" width="200" height="240"><img src="img/pk/pk-luna.webp" alt="" width="200" height="240"></span></span>
+      <img class="packs__cup" src="img/allstars-cup.webp" alt="" width="440" height="431" loading="lazy">
+    </a>
     <p class="body">澤井珈琲がこれまで焙煎してきた銘柄から、個性のちがう30種類をひと袋ずつ。1日1袋で、ちょうどひと月。毎日ちがう一杯で「わたしの一杯」が見つかります。</p>
 
     <div class="jubako">
@@ -496,7 +500,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
         <div class="jubako__box"><h3>バランス<br>コク</h3><p>毎日の定番に</p><div class="img"><img src="img/type-balance.jpg" alt="バランス・コクタイプの銘柄" loading="lazy"></div></div>
         <div class="jubako__box"><h3>しっかり<br>ビター</h3><p>深煎り好きに</p><div class="img"><img src="img/type-bitter.jpg" alt="しっかりビタータイプの銘柄" loading="lazy"></div></div>
       </div>
-      <p class="jubako__cap">4つの味わいを、お重のように詰めました</p>
+      <p class="jubako__cap">4つの味わいを、30袋に詰め合わせました</p>
     </div>
     <p class="rank">発売時に楽天市場総合ランキング<br><b>リアルタイム1位</b>を獲得しました</p>
 
@@ -513,7 +517,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <div class="btns">
       <p class="cp-lead">2026年にちなんで</p>
       <a class="btn btn--cp" data-coupon="osechi" href="#"><span class="cp__main"><b>260</b><span class="cp__u"><span class="cp__off"><i>円</i>OFF</span><span class="cp__t">クーポン</span></span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
-      <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/dp-allstars30/" target="_blank" rel="noopener">オールスターズ30の商品ページへ</a>
+      <a class="btn btn--item" href="https://www.rakuten.ne.jp/gold/sawaicoffee-tea/event/dripallstars30/" target="_blank" rel="noopener">オールスターズ30のページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
   </section>
@@ -552,7 +556,7 @@ const SPECIALS = [
   { id: "d29", day: 29, dow: "火曜日", short: "12/29(火)", name: "スペシャリティー60袋 2,026円OFF", start: "2026-12-29T00:00:00", end: "2026-12-30T00:00:00" },
   { id: "d30", day: 30, dow: "水曜日", short: "12/30(水)", name: "初売り福袋16杯 ポイント15倍", start: "2026-12-30T00:00:00", end: "2026-12-31T00:00:00" }
 ];
-const OSECHI = { id: "osechi", short: "1/2(土)まで", name: "珈琲のおせち 30種", start: "2026-12-27T00:00:00", end: "2027-01-03T00:00:00" };
+const OSECHI = { id: "osechi", short: "1/2(土)まで", name: "オールスターズ30 260円OFF", start: "2026-12-27T00:00:00", end: "2027-01-03T00:00:00" };
 const NEW_YEAR = "2027-01-01T00:00:00";
 
 /* 確認用: ?now=2026-12-29T10:00 で日時を差し替え */
@@ -576,7 +580,7 @@ function hms(ms) {
 }
 const pad = (v) => String(v).padStart(2, "0");
 
-/* 今の主役（開催中 → 次に始まる → 全部終わったらおせち） */
+/* 今の主役（開催中 → 次に始まる → 全部終わったらオールスターズ30） */
 function currentPick(n) {
   const live = SPECIALS.find((s) => stateOf(s, n) === "now");
   if (live) return { item: live, mode: "now" };
@@ -810,6 +814,7 @@ function setupBar() {
 }
 
 watchFireworks(document.querySelector('[data-fw="fv"]'), { rate: 750, band: .35 });
+document.querySelectorAll(".packs__t").forEach((t) => { t.innerHTML += t.innerHTML; });
 watchFireworks(document.querySelector('[data-fw="osechi"]'), { rate: 1100, band: .25 });
 document.querySelector("[data-replay]").addEventListener("click", () => playIntro("sale"));
 // 初回だけオープニングを流す（年明け後はカウントダウン自体を出さない）
