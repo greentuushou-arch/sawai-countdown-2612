@@ -143,19 +143,17 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 
 /* 特典の表 */
 .perk{margin-top:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.perk>div{padding:8px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px}
-.perk>div>.lb:first-child,.perk .dots{flex-basis:100%}
-.perk .big+.lb{font-size:22px;font-weight:700}
+.perk>div{padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
 .perk>div+div{border-top:1px solid var(--line)}
 .perk .lb{font-size:16px;font-weight:500}
 .perk .lb .num{font-size:20px}
 .perk .big{color:var(--red);font-size:72px;line-height:1.1}
 .perk .big.bai{font-size:64px}
-.perk .plus{font-size:20px;font-weight:700}
+.perk .plus{line-height:1.1;font-size:20px;font-weight:700}
 .perk .plus .num{font-size:56px;font-weight:500;color:var(--red);margin:0 2px}
 
 /* 76袋のドット */
-.dots{margin:12px auto 0;max-width:420px}
+.dots{margin:12px auto 0;width:100%;max-width:420px}
 .dots__grid{display:grid;grid-template-columns:repeat(19,1fr);gap:5px}
 .dots__grid i{aspect-ratio:1;border-radius:50%;background:var(--ink-2)}
 .dots__grid i.add{background:var(--red)}
@@ -187,12 +185,17 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;min-height:58px;border-radius:4px;font-size:18px;font-weight:700;transition:transform .15s,background .15s}
 .btn--cp{background:var(--red);color:#fff}
 .btn--cp:hover{background:var(--red-dk)}
-.btn--cp .off{font-size:36px}
+.btn--cp{flex-direction:column;gap:8px;padding:14px 8px 16px}
+.btn--cp .off{font-size:60px}
+.cp__main{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.cp__t{font-size:22px}
+.cp__lb{font-size:20px;line-height:1.3}
+.cp-lead{font-size:16px;font-weight:500}
 .btn--item{border:1px solid var(--ink);background:var(--paper);min-height:50px;font-size:17px}
 .btn--item:hover{background:#fff}
 .btn.is-off{pointer-events:none}
 .btn.is-ended{background:#7a6d61}
-@media(min-width:700px){.btn{max-width:500px}.btn--cp{min-height:72px;font-size:22px}.btn--cp .off{font-size:46px}}
+@media(min-width:700px){.btn{max-width:500px}.btn--cp{padding:20px 16px 22px}.btn--cp .off{font-size:92px}.cp__main{gap:14px}.cp__t{font-size:34px}.cp__lb{font-size:26px}}
 .btn-note{font-size:14px;color:var(--ink-2)}
 
 /* レビュー */
@@ -367,11 +370,6 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
           <p class="dots__lg"><span>いつもの50袋</span><span class="add">増量の26袋</span></p>
         </div>
       </div>
-      <div>
-        <p class="lb">さらに</p>
-        <p class="big"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
-        <p class="lb">クーポン</p>
-      </div>
     </div>
 
     <p class="day__body">グアテマラSHBをベースにした、花のような香りと気品ある旨みのブレンド。酸味ひかえめで苦味もほどよく、毎日飲んでも飽きない澤井珈琲の看板です。</p>
@@ -382,7 +380,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
       <p class="note">送料無料・税込／260円OFFクーポン利用時</p>
     </div>
     <div class="btns">
-      <a class="btn btn--cp" data-coupon="d28" href="#"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <a class="btn btn--cp" data-coupon="d28" href="#"><span class="cp__main"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="cp__t">クーポン</span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
       <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/dp-yakumofuku100/" target="_blank" rel="noopener">やくもブレンドの商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
@@ -398,14 +396,6 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <p class="day__sub">ブルーマウンテンNo.1ブレンドを含む<br>スペシャリティー3種を60袋で</p>
     <div class="day__photo is-tall"><img src="img/special.jpg" alt="ブルーマウンテンNo.1ブレンドなど3種のドリップバッグとコーヒー" width="660" height="1010" loading="lazy"></div>
 
-    <div class="perk">
-      <div>
-        <p class="lb">2026年にちなんで</p>
-        <p class="big"><span class="off"><b>2,026</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
-        <p class="lb">クーポン</p>
-      </div>
-    </div>
-
     <ul class="contents">
       <li><b>ブルーマウンテンNo.1ブレンド<em>コーヒーの王様を使った上品な一杯</em></b><span>20袋</span></li>
       <li><b>エメラルドマウンテンブレンド<em>花のような香りと上品なコク</em></b><span>20袋</span></li>
@@ -418,7 +408,8 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
       <p class="note">送料無料・税込／2,026円OFFクーポン利用時</p>
     </div>
     <div class="btns">
-      <a class="btn btn--cp" data-coupon="d29" href="#"><span class="off"><b>2,026</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <p class="cp-lead">2026年にちなんで</p>
+      <a class="btn btn--cp" data-coupon="d29" href="#"><span class="cp__main"><span class="off"><b>2,026</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="cp__t">クーポン</span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
       <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/saledripbag2/" target="_blank" rel="noopener">スペシャリティー60袋の商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
@@ -436,12 +427,6 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 
     <div class="perk">
       <div>
-        <p class="lb">サワイの日にちなんで</p>
-        <p class="big"><span class="off"><b>381</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
-        <p class="lb">クーポン</p>
-      </div>
-      <div>
-        <p class="lb">さらに</p>
         <p class="big bai"><small>ポイント</small><b>15</b><span>倍</span></p>
       </div>
     </div>
@@ -459,7 +444,8 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
       <p class="note">送料無料・税込／381円OFFクーポン利用時</p>
     </div>
     <div class="btns">
-      <a class="btn btn--cp" data-coupon="d30" href="#"><span class="off"><b>381</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <p class="cp-lead">サワイの日にちなんで</p>
+      <a class="btn btn--cp" data-coupon="d30" href="#"><span class="cp__main"><span class="off"><b>381</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="cp__t">クーポン</span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
       <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/newyear16p/" target="_blank" rel="noopener">初売り福袋16杯の商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
@@ -489,12 +475,6 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 
     <div class="perk">
       <div>
-        <p class="lb">2026年にちなんで</p>
-        <p class="big"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
-        <p class="lb">クーポン</p>
-      </div>
-      <div>
-        <p class="lb">さらに</p>
         <p class="big bai"><small>ポイント</small><b>15</b><span>倍</span></p>
       </div>
     </div>
@@ -504,7 +484,8 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
       <p class="note">送料無料・税込／260円OFFクーポン利用時</p>
     </div>
     <div class="btns">
-      <a class="btn btn--cp" data-coupon="osechi" href="#"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>クーポンを獲得</a>
+      <p class="cp-lead">2026年にちなんで</p>
+      <a class="btn btn--cp" data-coupon="osechi" href="#"><span class="cp__main"><span class="off"><b>260</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="cp__t">クーポン</span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
       <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/dp-allstars30/" target="_blank" rel="noopener">オールスターズ30の商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
@@ -741,15 +722,7 @@ function renderStates() {
 function updateCoupon(item, st) {
   document.querySelectorAll(`[data-coupon="${item.id}"]`).forEach((btn) => {
     const url = COUPON_URL[item.id];
-    const label = btn.querySelector("[data-cp-lb]") || (() => {
-      // 既存テキストノードを span に包んで差し替えやすくする
-      const last = [...btn.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
-      const sp = document.createElement("span");
-      sp.dataset.cpLb = "";
-      sp.textContent = last ? last.textContent : "クーポンを獲得";
-      if (last) btn.replaceChild(sp, last); else btn.appendChild(sp);
-      return sp;
-    })();
+    const label = btn.querySelector("[data-cp-lb]");
     const ok = st === "now" && url;
     btn.classList.toggle("is-off", !ok);
     btn.classList.toggle("is-ended", st === "after");
@@ -757,7 +730,7 @@ function updateCoupon(item, st) {
     if (ok) { btn.target = "_blank"; btn.rel = "noopener"; } else { btn.removeAttribute("target"); }
     label.textContent = st === "before" ? (item.day ? `${item.short.replace(/\(.\)/, "")} 0:00から獲得` : "12/27から獲得")
       : st === "after" ? "配布は終了しました"
-      : url ? "クーポンを獲得" : "クーポン準備中";
+      : url ? "獲得する" : "準備中";
   });
 }
 
