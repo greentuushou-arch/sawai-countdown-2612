@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .hd p{font-size:14px;font-weight:500;color:var(--red);letter-spacing:.04em;white-space:nowrap}
 
 /* ---------- FV（夜空＋花火） ---------- */
-.fv{background:var(--night);color:var(--cream);padding:28px 20px 36px;text-align:center;position:relative;overflow:hidden}
+.fv{background:var(--night);color:var(--cream);padding:28px 20px 36px;text-align:center;position:relative;overflow:hidden;isolation:isolate}
 .fv::before{content:"";position:absolute;inset:0 0 auto;height:8px;z-index:2;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--gold) 24px 48px)}
 .fv canvas.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fv>*:not(canvas){position:relative;z-index:1}
@@ -62,8 +62,28 @@ a{color:inherit;text-decoration:none}
 
 .fv__lead{margin-top:10px;font-size:17px;font-weight:500}
 
+/* ドリップの写真（上下は珈琲色の地になじませる） */
+.fv .fv__cup{position:relative;z-index:-1;height:var(--cup-h);--cup-h:190px;--ph:430px;--up:84px}
+.fv__cup img{position:absolute;left:50%;top:calc(var(--up)*-1);height:var(--ph);width:auto;max-width:none;transform:translateX(-48.5%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 52%,rgba(0,0,0,.3) 68%,transparent 90%)}
+@media(min-width:700px){.fv .fv__cup{--cup-h:282px;--ph:640px;--up:122px}}
+body.is-ny .fv .fv__cup{margin-top:34px;margin-bottom:44px}
+
+/* 豆太となかまたち */
+.ch{position:absolute;height:auto;pointer-events:none}
+.clock__row{position:relative}
+.clock__row .ch{bottom:100%;margin-bottom:-3px}
+.clock .ch--l{left:6px;width:60px}
+.clock .ch--r{right:8px;width:52px}
+.day__photo.is-tall{position:relative}
+.day__photo .ch{right:-26px;bottom:-4px;width:84px;border-radius:0}
+.day h2.has-ch{position:relative}
+.day h2 .ch{right:0;bottom:-6px;width:58px}
+.ny-crew{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:6px}
+.ny-crew img{width:84px}
+@media(min-width:700px){.clock .ch--l{left:94px;width:88px}.clock .ch--r{right:98px;width:76px}.day h2 .ch{right:92px;width:84px}.day__photo .ch{right:-60px;width:120px}}
+
 /* パタパタ時計 */
-.clock{margin-top:18px}
+.clock{margin-top:22px}
 .clock__lb{font-size:16px;font-weight:500;letter-spacing:.1em}
 .clock__lb .num{font-size:22px;color:var(--gold)}
 .clock__row{margin-top:10px;display:flex;justify-content:center;gap:8px}
@@ -325,11 +345,14 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <canvas class="fw" data-fw="fv" aria-hidden="true"></canvas>
     <p class="fv__kicker">サワイの日 <span class="num">12/27</span>(日)〜<span class="num">1/2</span>(土)</p>
     <h1><span class="e1">3・2・1</span><span class="e2">COUNTDOWN SALE</span><span class="a">年末カウントダウン 日替わりスペシャル</span></h1>
+    <div class="fv__cup"><img src="img/fv-drip.jpg" alt="ドリッパーにお湯を注ぎ、珈琲がふっくら膨らむ様子" width="1500" height="1000" fetchpriority="high"></div>
     <p class="fv__lead">12/28・29・30の3日間<br>毎日ちがう一杯が主役になります</p>
 
     <div class="clock" data-clock>
       <p class="clock__lb"><span class="num">2027</span>年まで あと</p>
       <div class="clock__row">
+        <img class="ch ch--l" src="img/chara/mameta.png" alt="澤井珈琲のキャラクター 豆太" width="183" height="204">
+        <img class="ch ch--r" src="img/chara/mameko.png" alt="豆子" width="157" height="206">
         <div class="clock__u"><div class="flip" data-flip="d"><span>00</span></div>日</div>
         <div class="clock__u"><div class="flip" data-flip="h"><span>00</span></div>時間</div>
         <div class="clock__u"><div class="flip" data-flip="m"><span>00</span></div>分</div>
@@ -348,6 +371,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     </nav>
     <button type="button" class="replay" data-replay>カウントダウンをもう一度見る</button>
     <div class="ny-msg">
+      <div class="ny-crew"><img src="img/chara/mameta.png" alt="豆太" width="183" height="204"><img src="img/chara/mameko.png" alt="豆子" width="157" height="206"></div>
       <p class="y">2027</p>
       <p class="ja">あけましておめでとうございます</p>
       <p class="sub">本年も澤井珈琲をよろしくお願いいたします</p>
@@ -362,7 +386,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <p class="day__pre">一年間のご愛顧に感謝を込めて</p>
     <h2>ありがとう2026年</h2>
     <p class="day__sub">当店人気No.1銘柄 やくもブレンドを<br>いつもより26杯多くお届けします</p>
-    <div class="day__photo is-tall"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"></div>
+    <div class="day__photo is-tall"><img src="img/yakumo.jpg" alt="やくもブレンドのドリップバッグにお湯を注ぐ様子" width="535" height="740" loading="lazy"><img class="ch" src="img/chara/mameda.png" alt="豆田" width="170" height="204" loading="lazy"></div>
 
     <div class="perk">
       <div>
@@ -424,7 +448,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
     <div class="day__date"><span class="cnt"><small>カウント</small><b>1</b></span><span class="dd">12/30</span><span class="w">水曜日<span>1日かぎり</span></span></div>
     <p class="state" data-state></p>
     <p class="day__pre">2026年、最後の一杯。<br>2027年、最初の一杯。</p>
-    <h2>2027年も<br>サワイで行こう</h2>
+    <h2 class="has-ch">2027年も<br>サワイで行こう<img class="ch" src="img/chara/tencho.png" alt="店長" width="148" height="239" loading="lazy"></h2>
     <p class="day__sub">ブルーマウンテンNo.1ブレンドと<br>紅白のブレンドなど4種の初売り福袋16杯</p>
     <div class="day__photo"><img src="img/fukubukuro.jpg" alt="初売り福袋に入る4種のドリップバッグ" width="900" height="270" loading="lazy"></div>
 
