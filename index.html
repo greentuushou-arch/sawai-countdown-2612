@@ -159,6 +159,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 .state.is-now{color:var(--red)}
 .state .num{font-size:22px;font-weight:500;margin:0 1px}
 .day__pre{margin-top:10px;font-size:15px;font-weight:500;letter-spacing:.12em;color:var(--red)}
+#d30 .day__pre{letter-spacing:.04em}
 .day h2{margin-top:8px;font-size:clamp(28px,7.4vw,38px);font-weight:700;line-height:1.35;word-break:auto-phrase}
 .day__sub{margin-top:6px;font-size:17px;font-weight:500}
 .day__photo{margin:14px auto 0;max-width:420px}
@@ -378,7 +379,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
       <div class="c321__row">
         <a href="#d28" data-nav="d28"><span class="n">3</span><span class="d"><span class="num">12/28</span>(月)</span><span class="t">やくも<br>50袋<br>26杯増量</span><span class="st" data-st="d28"></span></a>
         <a href="#d29" data-nav="d29"><span class="n">2</span><span class="d"><span class="num">12/29</span>(火)</span><span class="t">スペシャリティー<br>60袋<br>2,026円OFF</span><span class="st" data-st="d29"></span></a>
-        <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">初売り福袋<br>16杯<br>ポイント15倍</span><span class="st" data-st="d30"></span></a>
+        <a href="#d30" data-nav="d30"><span class="n">1</span><span class="d"><span class="num">12/30</span>(水)</span><span class="t">初売り福袋<br>16杯<br>510円OFF</span><span class="st" data-st="d30"></span></a>
       </div>
       <a class="c321__goal" href="#osechi" data-nav="osechi"><span class="en">COUNTDOWN TO 2027</span><span class="ja">年越しスペシャル オールスターズ30</span></a>
     </nav>
@@ -459,14 +460,14 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
   <section class="day" id="d30" data-day="d30">
     <div class="day__date"><span class="cnt"><small>カウント</small><b>1</b></span><span class="dd">12/30</span><span class="w">水曜日<span>1日かぎり</span></span></div>
     <p class="state" data-state></p>
-    <p class="day__pre">2026年、最後の一杯。<br>2027年、最初の一杯。</p>
-    <h2 class="has-ch">2027年も<br>サワイで行こう<img class="ch" src="img/chara/tencho.webp" alt="店長" width="295" height="479" loading="lazy"></h2>
+    <p class="day__pre">今年もありがとうございました</p>
+    <h2 class="has-ch">来年も<br>素敵なご縁を<img class="ch" src="img/chara/tencho.webp" alt="店長" width="295" height="479" loading="lazy"></h2>
     <p class="day__sub">ブルーマウンテンNo.1ブレンドと<br>紅白のブレンドなど4種の初売り福袋16杯</p>
     <div class="day__photo is-wide"><img src="img/fukubukuro-16.jpg" alt="新年の幸運を一杯に！ブルマンNo.1と縁起ブレンドの特別福袋" width="716" height="716" loading="lazy"></div>
 
     <div class="perk">
       <div>
-        <p class="big bai"><small>ポイント</small><b>15</b><span>倍</span></p>
+        <p class="big bai"><small>ポイント</small><b>10</b><span>倍</span></p>
       </div>
     </div>
 
@@ -479,12 +480,12 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 
     <div class="price">
       <p class="was">通常 <s>2,027</s>円</p>
-      <p class="now"><span class="k">クーポン利用で</span><b>1,646<small>円</small></b></p>
-      <p class="note">送料無料・税込／381円OFFクーポン利用時</p>
+      <p class="now"><span class="k">クーポン利用で</span><b>1,517<small>円</small></b></p>
+      <p class="note">送料無料・税込／510円OFFクーポン利用時</p>
     </div>
     <div class="btns">
-      <p class="cp-lead">サワイの日にちなんで</p>
-      <a class="btn btn--cp" data-coupon="d30" href="#"><span class="cp__main"><b>381</b><span class="cp__u"><span class="cp__off"><i>円</i>OFF</span><span class="cp__t">クーポン</span></span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
+      <p class="cp-lead">年末の感謝を込めて</p>
+      <a class="btn btn--cp" data-coupon="d30" href="#"><span class="cp__main"><b>510</b><span class="cp__u"><span class="cp__off"><i>円</i>OFF</span><span class="cp__t">クーポン</span></span></span><span class="cp__lb" data-cp-lb>獲得する</span></a>
       <a class="btn btn--item" href="https://item.rakuten.co.jp/sawaicoffee-tea/newyear16p/" target="_blank" rel="noopener">初売り福袋16杯の商品ページへ</a>
       <p class="btn-note">クーポンを獲得してからご購入ください</p>
     </div>
@@ -564,7 +565,7 @@ const JST = "+09:00";
 const SPECIALS = [
   { id: "d28", day: 28, dow: "月曜日", short: "12/28(月)", name: "やくもブレンド 26杯増量", start: "2026-12-28T00:00:00", end: "2026-12-29T00:00:00" },
   { id: "d29", day: 29, dow: "火曜日", short: "12/29(火)", name: "スペシャリティー60袋 2,026円OFF", start: "2026-12-29T00:00:00", end: "2026-12-30T00:00:00" },
-  { id: "d30", day: 30, dow: "水曜日", short: "12/30(水)", name: "初売り福袋16杯 ポイント15倍", start: "2026-12-30T00:00:00", end: "2026-12-31T00:00:00" }
+  { id: "d30", day: 30, dow: "水曜日", short: "12/30(水)", name: "初売り福袋16杯 510円OFF", start: "2026-12-30T00:00:00", end: "2026-12-31T00:00:00" }
 ];
 const OSECHI = { id: "osechi", short: "1/2(土)まで", name: "オールスターズ30 260円OFF", start: "2026-12-27T00:00:00", end: "2027-01-03T00:00:00" };
 const NEW_YEAR = "2027-01-01T00:00:00";
