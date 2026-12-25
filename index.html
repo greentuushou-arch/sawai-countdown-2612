@@ -324,6 +324,15 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
   .perk .big{font-size:84px}
   .price .now b{font-size:84px}
 }
+/* 終わった日は小さな帯にする */
+.day.is-over{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px;background:#e9dfd0;color:var(--ink-2)}
+.day.is-over>*:not(.day__date):not(.state){display:none}
+.day.is-over .day__date{margin:0;border:0;background:none;display:block;flex:none}
+.day.is-over .cnt,.day.is-over .w{display:none}
+.day.is-over .dd{font-size:26px;padding:0;line-height:1;color:var(--ink-2)}
+.day.is-over .state{width:222px;margin:0;text-align:left;font-size:14px;font-weight:500;line-height:1.5;color:var(--ink-2)}
+.day.is-over .state b{display:block;font-size:16px;font-weight:700}
+/*ny1行*/.ny-msg .ja{font-size:clamp(17px,5.9vw,30px);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -738,7 +747,7 @@ function renderStates() {
       el.innerHTML = `本日開催中　終了まで<span class="num">${r.h}</span>時間<span class="num">${pad(r.m)}</span>分<span class="num">${pad(r.s)}</span>秒`;
     } else {
       el.className = "state";
-      el.textContent = "この日のスペシャルは終了しました";
+      el.innerHTML = `<span class="over__n">${s.name}</span><b>終了しました</b>`;
     }
     document.querySelectorAll(`[data-nav="${s.id}"]`).forEach((a) => {
       a.classList.toggle("is-now", st === "now");
@@ -748,6 +757,8 @@ function renderStates() {
     if (stEl) {
       stEl.textContent = st === "now" ? "本日開催中" : st === "after" ? "終了しました" : `あと${Math.ceil((t(s.start) - n) / 86400000)}日`;
     }
+    // 終わった日は小さな帯に縮める
+    document.getElementById(s.id).classList.toggle("is-over", st === "after");
     updateCoupon(s, st);
   });
   const os = stateOf(OSECHI, n);
