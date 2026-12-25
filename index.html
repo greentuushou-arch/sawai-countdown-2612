@@ -90,7 +90,7 @@ body.is-ny .fv .fv__cup{margin-top:34px;margin-bottom:0}
 @keyframes flip{0%{transform:translateY(-55%) scaleY(.4);opacity:0}100%{transform:none;opacity:1}}
 /* 年明け後：カウントダウンまわりは出さない */
 .ny-msg{display:none}
-body.is-ny .fv h1,body.is-ny .fv__lead,body.is-ny .clock,body.is-ny .c321,body.is-ny .replay,body.is-ny .day,body.is-ny .rail--l a[data-nav^="d"]{display:none}
+body.is-ny .rail--r .box,body.is-ny .fv h1,body.is-ny .fv__lead,body.is-ny .clock,body.is-ny .c321,body.is-ny .replay,body.is-ny .day,body.is-ny .rail--l a[data-nav^="d"]{display:none}
 body.is-ny .ny-msg{display:block;margin-top:26px}
 .ny-msg .y{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(96px,30vw,150px);color:#fff;line-height:1}
 .ny-msg .ja{margin-top:10px;font-size:22px;font-weight:700}
@@ -316,10 +316,12 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
   .rail--r .box .cd{font-size:15px;margin-top:4px;white-space:nowrap}
   .rail--r .box .cd b{font-family:"Jost";font-weight:500;font-size:30px;margin:0 1px 0 3px}
   .rail--r .today{margin-top:16px;background:var(--paper);color:var(--ink);padding:18px 14px;display:block;border-radius:4px}
+  .rail--r .today{margin-top:0}
+  .rail--r .box+.today{margin-top:16px}
   .rail--r .today small{display:block;font-size:14px;font-weight:500}
   .rail--r .today b{display:block;font-size:19px;font-weight:700;line-height:1.4;margin-top:4px}
   .rail--r .today b{color:var(--red)}
-  .rail--r .today span{display:inline-block;margin-top:10px;border-bottom:1px solid var(--ink);font-size:15px}
+  .rail--r .today>span{display:inline-block;margin-top:10px;border-bottom:1px solid var(--ink);font-size:15px}
   .fv{padding-top:36px}
   .perk .big{font-size:84px}
   .price .now b{font-size:84px}
@@ -339,7 +341,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 
 <!-- PC左：メニュー -->
 <nav class="rail rail--l" aria-label="ページ内メニュー">
-  <h3>日替わりスペシャル</h3>
+  <h3 data-ny="サワイの日 開催中">日替わりスペシャル</h3>
   <a href="#d28" data-nav="d28"><span class="num">12/28</span>ありがとう2026年<br>やくもブレンド増量</a>
   <a href="#d29" data-nav="d29"><span class="num">12/29</span>スペシャリティー<br>60袋</a>
   <a href="#d30" data-nav="d30"><span class="num">12/30</span>初売り福袋16杯</a>
@@ -362,7 +364,7 @@ body.is-ny .ny-msg{display:block;margin-top:26px}
 <div class="wrap">
   <header class="hd">
     <a href="https://www.rakuten.co.jp/sawaicoffee-tea/" target="_blank" rel="noopener"><img src="img/logo.png" alt="澤井珈琲" width="160" height="30"></a>
-    <p>年末カウントダウン</p>
+    <p data-ny="サワイの日">年末カウントダウン</p>
   </header>
 
   <!-- ================= FV ================= -->
@@ -791,7 +793,7 @@ function renderToday(n) {
   const lb = pick.mode === "now" ? (pick.item.day ? `本日 ${pick.item.short}の主役` : "1/2(土)まで開催中")
     : pick.mode === "before" ? `${pick.item.short} 0:00スタート` : "サワイの日は終了しました";
   document.querySelectorAll("[data-today-lb],[data-bar-lb]").forEach((e) => e.textContent = lb);
-  document.querySelectorAll("[data-today-name],[data-bar-name]").forEach((e) => e.textContent = pick.item.name);
+  document.querySelectorAll("[data-today-name],[data-bar-name]").forEach((e) => e.innerHTML = pick.item.name.split(" ").map((w) => `<span style="white-space:nowrap">${w}</span>`).join(" "));
   document.querySelectorAll("[data-today-link],[data-bar-link]").forEach((e) => e.setAttribute("href", "#" + pick.item.id));
 }
 
@@ -804,10 +806,14 @@ function render2027(n) {
   if (!isNY && left <= 3500 && !nyArmed) { nyArmed = true; playIntro("newyear", left); }
   wasBeforeNY = !isNY;
   document.body.classList.toggle("is-ny", isNY);
+  // 年が明けたら年末の文言を差し替える
+  if (isNY) {
+    document.querySelectorAll("[data-ny]").forEach((el) => { el.textContent = el.dataset.ny; });
+    document.title = "サワイの日 オールスターズ30｜澤井珈琲";
+  }
   const r = hms(left);
   if (!isNY) { setFlip("d", r.d); setFlip("h", r.h); setFlip("m", r.m); setFlip("s", r.s); }
-  document.querySelectorAll("[data-cd2027]").forEach((el) => {
-    if (isNY) { el.textContent = "あけましておめでとうございます"; return; }
+  if (!isNY) document.querySelectorAll("[data-cd2027]").forEach((el) => {
     el.innerHTML = `<b>${r.d}</b>日<b>${r.h}</b>時間<b>${pad(r.m)}</b>分<b>${pad(r.s)}</b>秒`;
   });
 }
